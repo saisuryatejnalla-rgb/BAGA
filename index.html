@@ -1,0 +1,3026 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAGA — Modular Smart Balcony Rack (3D Interactive Model)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#294634',
+        'sage-green': '#82977B',
+        'pale-leaf': '#E8EFE5',
+        'warm-linen': '#F4F0E7',
+        'earth-brown': '#B78D65',
+        'white': '#FFFFFF',
+        'primary-30': '#304D3B',
+        'primary-90': '#C9EBD2',
+        'secondary-40': '#50644B',
+        'tertiary-40': '#7B5734',
+        'tertiary-95': '#FFEEE1',
+        'light-primary': '#294634',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EFE5',
+        'light-on-primary-container': '#193625',
+        'light-secondary': '#50644B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D3E9C9',
+        'light-on-secondary-container': '#23351F',
+        'light-tertiary': '#7B5734',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE1',
+        'light-on-tertiary-container': '#462A0A',
+        'light-surface': '#F4F0E7',
+        'light-surface-dim': '#E6E2D9',
+        'light-surface-bright': '#FEFCF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEFCF8',
+        'light-surface-container': '#E8EFE5',
+        'light-surface-container-high': '#DEE4DD',
+        'light-on-surface': '#171D19',
+        'light-on-surface-variant': '#424843',
+        'light-outline': '#727972',
+        'light-outline-variant': '#C2C8C1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    canvas.webgl-canvas { touch-action: none; outline: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED MULTI-PAGE HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../baga-website/BagaWebsite.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg class="w-8 h-8 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="currentColor"></rect>
+            <path d="M9 22C9 14.5 14.5 9 23 9C23 17.5 17.5 23 10 23" stroke="#E8EFE5" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M10 22L18 14" stroke="#B78D65" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary tracking-tight" data-design-text-token="title-lg">BAGA</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Grow. Bloom. Connect.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../baga-website/BagaWebsite.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">3D Story</a>
+          <a href="../baga-story/BagaStoryProblem.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Research &amp; Pollution</a>
+          <a href="../baga-studio-nectar/BagaStudioNectarFlow.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">3D Studio &amp; Ecosystem</a>
+          <a href="../baga-plants/BagaPlantSelection.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Plant Atlas</a>
+          <a href="../baga-smart-care/BagaSmartCare.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Microgreens &amp; Smart Care</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../baga-smart-care/BagaSmartCare.html#booking" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-30">
+            <span data-design-text-token="label-lg">Transform My Balcony</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-page-margin py-gutter-md">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+          <a href="../baga-website/BagaWebsite.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface">1. 3D Story</a>
+          <a href="../baga-story/BagaStoryProblem.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface">2. Research &amp; 3D Pollution</a>
+          <a href="../baga-studio-nectar/BagaStudioNectarFlow.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface">3. 3D Studio &amp; Ecosystem</a>
+          <a href="../baga-plants/BagaPlantSelection.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface">4. Plant Selection &amp; Atlas</a>
+          <a href="../baga-smart-care/BagaSmartCare.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface">5. Microgreens &amp; Smart Care</a>
+          <a href="../baga-smart-care/BagaSmartCare.html#booking" class="mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Transform My Balcony</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- EDITORIAL PRODUCT HERO (VISUAL-FIRST, MINIMAL TEXT) -->
+      <section class="py-gutter-lg border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">deployed_code</span>
+              <span>3D Smart Balcony System</span>
+            </div>
+            <h1 class="font-display text-display-md-mobile lg:text-display-md text-light-primary">
+              BAGA Modular Living Rack
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-xl">
+              3 detachable frames · 90°/180° quick-release hinges · AI UV plant sensor · Slide-rail trays.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <a href="#rack-studio" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-30 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">3d_rotation</span>
+                <span>Explore 3D Model</span>
+              </a>
+              <button type="button" id="btn-hero-hinge" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">join_inner</span>
+                <span>Hinge &amp; Hardware Specs</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-tertiary">90° / 180°</span>
+              <span class="font-headline text-title-md text-light-primary">Hinge Lock</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-tertiary">UV AI SCAN</span>
+              <span class="font-headline text-title-md text-light-primary">Pest Sensor</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-tertiary">300 MM</span>
+              <span class="font-headline text-title-md text-light-primary">Slide Trays</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-tertiary">ECOSYSTEM</span>
+              <span class="font-headline text-title-md text-light-primary">Bee Box &amp; Moss</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL-FIRST 3D INTERACTIVE PRODUCT STUDIO -->
+      <section id="rack-studio" class="py-gutter-xl border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
+
+          <!-- Compact Visual Action Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-tertiary uppercase tracking-widest">Live 3D Studio</span>
+              <h2 class="font-display text-headline-md text-light-primary">
+                Touch Any Part to Interact
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" id="btn-sound-toggle" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                <span id="sound-label">Voice: On</span>
+              </button>
+              <button type="button" id="btn-uv-sensor" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">sensors</span>
+                <span>UV Plant Scan</span>
+              </button>
+              <button type="button" id="btn-hinge-focus" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">join_inner</span>
+                <span>Hinge System</span>
+              </button>
+              <button type="button" id="btn-detach-frames" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_column</span>
+                <span>Detach 3 Frames</span>
+              </button>
+              <button type="button" id="btn-moss-indoor" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+                <span>Indoor Moss</span>
+              </button>
+              <button type="button" id="btn-drip-flow" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+                <span>Water Drip</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MAIN 3D VIEWPORT -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <!-- Configuration Strip -->
+            <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Rack arrangements">
+                <button type="button" data-config="cshape" class="cfg-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">C-Shaped (3-Panel)</button>
+                <button type="button" data-config="lshape" class="cfg-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">L-Shaped Corner</button>
+                <button type="button" data-config="straight" class="cfg-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Straight Wall</button>
+                <button type="button" data-config="compact" class="cfg-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Compact Single</button>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" id="btn-balcony-env" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">balcony</span>
+                  <span>Balcony</span>
+                </button>
+                <button type="button" id="btn-auto-orbit" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">360</span>
+                  <span>Spin</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D Canvas Stage -->
+            <div class="relative w-full h-[460px] lg:h-[640px] bg-light-surface-container">
+              <div id="rack-3d-mount" class="w-full h-full"></div>
+
+              <!-- Live Cursor Interaction Pill -->
+              <div class="pointer-events-none absolute top-4 left-4 right-16 sm:right-auto flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs shadow-sm">
+                <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">touch_app</span>
+                <span id="hover-status" class="font-label text-label-md text-light-on-surface truncate sm:whitespace-normal">Hover Sensor, Tray, Hinge, Pipe, Bee Box, or Moss</span>
+              </div>
+
+              <!-- AI UV Sensor Magnifier Loupe Popup -->
+              <div id="sensor-popup" hidden class="absolute bottom-16 right-4 w-72 bg-light-surface-container-lowest border-2 border-light-primary rounded-2xl p-gutter-md shadow-lg z-20">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <span id="sensor-plant-name" class="font-headline text-title-md text-light-primary">Tulsi · Magnified</span>
+                      <span id="sensor-plant-status" class="font-mono text-mono-sm text-light-tertiary">UV SCAN: EARLY APHID RISK</span>
+                    </div>
+                  </div>
+                  <button type="button" id="btn-close-sensor" aria-label="Close UV scan" class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center hover:bg-light-primary-container">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <p id="sensor-plant-guide" class="font-body text-body-sm text-light-on-surface mb-gutter-sm">
+                  Preventive: Mist neem oil (2 ml/L) under leaves.
+                </p>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <button type="button" id="btn-next-plant" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Scan Next Plant</button>
+                  <button type="button" id="btn-speak-sensor" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Replay Voice</button>
+                </div>
+              </div>
+
+              <!-- Bee Box 3 Honey Benefits Popup -->
+              <div id="bee-popup" hidden class="absolute bottom-16 right-4 w-72 bg-light-surface-container-lowest border-2 border-light-tertiary rounded-xl p-gutter-md shadow-lg z-20">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-light-tertiary text-title-lg" aria-hidden="true">hive</span>
+                    <span class="font-headline text-title-md text-light-primary">BAGA Bee Box</span>
+                  </div>
+                  <button type="button" id="btn-replay-bee" aria-label="Replay honey benefits audio" class="w-7 h-7 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center hover:bg-light-primary-container">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                  <li class="flex items-start gap-gutter-xs"><span class="font-mono text-light-tertiary">01</span><span><strong>Natural Immunity:</strong> Raw balcony honey antioxidants.</span></li>
+                  <li class="flex items-start gap-gutter-xs"><span class="font-mono text-light-tertiary">02</span><span><strong>2× Pollination:</strong> Boosts herbs &amp; blooms.</span></li>
+                  <li class="flex items-start gap-gutter-xs"><span class="font-mono text-light-tertiary">03</span><span><strong>Zero-Sting:</strong> Gentle urban stingless bees.</span></li>
+                </ul>
+              </div>
+
+              <!-- Indoor Moss Wall Spotlight Popup -->
+              <div id="moss-popup" hidden class="absolute bottom-16 left-4 w-64 bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-gutter-md shadow-lg z-20">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">air</span>
+                    <span class="font-headline text-title-md text-light-primary">Indoor Moss Wall</span>
+                  </div>
+                  <button type="button" id="btn-exit-moss" class="font-label text-label-sm text-light-primary hover:underline">Show All</button>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Clean indoor air purifier · zero soil mess.
+                </p>
+              </div>
+
+              <!-- Zoom & Reset -->
+              <div class="absolute top-4 right-4 flex flex-col gap-gutter-xs">
+                <button type="button" id="btn-zoom-in" aria-label="Zoom in" class="w-9 h-9 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                </button>
+                <button type="button" id="btn-zoom-out" aria-label="Zoom out" class="w-9 h-9 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                </button>
+                <button type="button" id="btn-reset-cam" aria-label="Reset camera" class="w-9 h-9 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+                </button>
+              </div>
+
+              <!-- Bottom Left Dimension Pill -->
+              <div class="pointer-events-none absolute bottom-4 left-4">
+                <span id="config-dim-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary tabular-nums">
+                  2250 × 750 × 2000 mm · C-Shaped
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom Quick View & Explode Bar -->
+            <div class="px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Camera views">
+                <button type="button" data-view="perspective" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">3D View</button>
+                <button type="button" data-view="front" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Front</button>
+                <button type="button" data-view="side" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Side</button>
+                <button type="button" data-view="top" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Top</button>
+                <button type="button" data-view="exploded" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Exploded</button>
+                <button type="button" data-view="sensor" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">UV Sensor</button>
+                <button type="button" data-view="joint" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Hinge Pin</button>
+                <button type="button" data-view="water" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Water Tank</button>
+                <button type="button" data-view="bee" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Bee Box</button>
+                <button type="button" data-view="moss" class="view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container">Moss Wall</button>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <label for="explode-slider" class="font-label text-label-sm text-light-on-surface-variant">Explode</label>
+                <input id="explode-slider" type="range" min="0" max="100" value="0" class="w-28 accent-light-primary cursor-pointer">
+                <span id="explode-pct" class="font-mono text-mono-sm text-light-primary tabular-nums w-9">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE FEATURE TRIGGERS (6 VISUAL CARDS, MINIMAL TEXT) -->
+      <section class="py-gutter-lg border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <button type="button" data-trigger="sensor" class="hotspot-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md hover:border-light-primary transition-colors flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-tertiary text-headline-sm" aria-hidden="true">sensors</span>
+            <span class="font-headline text-title-md text-light-primary">UV Sensor</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Pest &amp; zoom scan</span>
+          </button>
+          <button type="button" data-trigger="tray" class="hotspot-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md hover:border-light-primary transition-colors flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true" data-original-icon="drawer">circle</span>
+            <span class="font-headline text-title-md text-light-primary">Slide Trays</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Hover to glide out</span>
+          </button>
+          <button type="button" data-trigger="hinge" class="hotspot-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md hover:border-light-tertiary transition-colors flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-tertiary text-headline-sm" aria-hidden="true">join_inner</span>
+            <span class="font-headline text-title-md text-light-primary">Hinge Lock</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">90°/180° pin view</span>
+          </button>
+          <button type="button" data-trigger="water" class="hotspot-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md hover:border-light-primary transition-colors flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true">water_drop</span>
+            <span class="font-headline text-title-md text-light-primary">Drip Pipes</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Auto tier flow</span>
+          </button>
+          <button type="button" data-trigger="bee" class="hotspot-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md hover:border-light-tertiary transition-colors flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-tertiary text-headline-sm" aria-hidden="true">hive</span>
+            <span class="font-headline text-title-md text-light-primary">Bee Box</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Honey &amp; 3 benefits</span>
+          </button>
+          <button type="button" data-trigger="moss" class="hotspot-card text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md hover:border-light-primary transition-colors flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true">air</span>
+            <span class="font-headline text-title-md text-light-primary">Moss Wall</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Indoor air clean</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CREATIVE 2-BALCONY HOUSE BLUEPRINT & DETACHABLE PANEL COMPATIBILITY -->
+      <section id="hardware-details" class="py-gutter-xl border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-tertiary uppercase tracking-widest">Urban Apartment Compatibility · Detachable Panels</span>
+              <h2 class="font-display text-headline-md text-light-primary">2-Balcony House Blueprint: Split &amp; Fit Anywhere</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Blueprint layout modes">
+              <button type="button" data-bp="split-l" class="bp-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">L-Shape + 2nd Balcony</button>
+              <button type="button" data-bp="single-c" class="bp-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">3-Panel C-Shape (1 Balcony)</button>
+              <button type="button" data-bp="split-straight" class="bp-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Straight + Compact</button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Architectural House Blueprint SVG -->
+              <div class="lg:col-span-8 p-gutter-md md:p-gutter-lg bg-light-surface border-b lg:border-b-0 lg:border-r border-light-outline-variant">
+                <svg id="house-blueprint-svg" viewBox="0 0 820 420" class="w-full h-auto rounded-xl border border-light-outline-variant bg-light-surface-container-lowest" role="img" aria-label="Interactive architectural house blueprint showing BAGA detachable rack panels in two urban balconies">
+                  <defs>
+                    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E8EFE5" stroke-width="1"></path>
+                    </pattern>
+                    <marker id="bp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B5734"></path>
+                    </marker>
+                  </defs>
+
+                  <!-- Architectural Grid -->
+                  <rect width="820" height="420" fill="url(#bp-grid)"></rect>
+
+                  <!-- Apartment Interior Rooms (Living Room + Master Bedroom) -->
+                  <rect x="40" y="160" width="440" height="220" rx="8" fill="#FEFCF8" stroke="#C2C8C1" stroke-width="2"></rect>
+                  <text x="64" y="192" fill="#424843" font-family="Poppins, sans-serif" font-size="13" font-weight="600">LIVING &amp; DINING ROOM</text>
+                  <text x="64" y="212" fill="#727972" font-family="Source Code Pro, monospace" font-size="11">4800 × 3600 mm</text>
+
+                  <rect x="480" y="160" width="300" height="220" rx="8" fill="#FEFCF8" stroke="#C2C8C1" stroke-width="2"></rect>
+                  <text x="504" y="192" fill="#424843" font-family="Poppins, sans-serif" font-size="13" font-weight="600">BEDROOM</text>
+                  <text x="504" y="212" fill="#727972" font-family="Source Code Pro, monospace" font-size="11">3400 × 3600 mm</text>
+
+                  <!-- Sliding Glass Balcony Doors -->
+                  <line x1="180" y1="160" x2="340" y2="160" stroke="#294634" stroke-width="5" stroke-dasharray="14 6"></line>
+                  <text x="260" y="174" text-anchor="middle" fill="#294634" font-family="Source Code Pro, monospace" font-size="10">SLIDING DOOR</text>
+                  <line x1="560" y1="160" x2="690" y2="160" stroke="#294634" stroke-width="5" stroke-dasharray="14 6"></line>
+                  <text x="625" y="174" text-anchor="middle" fill="#294634" font-family="Source Code Pro, monospace" font-size="10">BALCONY DOOR</text>
+
+                  <!-- BALCONY A (Left Corner Balcony) -->
+                  <rect x="40" y="34" width="420" height="126" rx="8" fill="#E8EFE5" stroke="#294634" stroke-width="2.5"></rect>
+                  <text x="58" y="60" fill="#193625" font-family="Poppins, sans-serif" font-size="13" font-weight="700">BALCONY A · CORNER BALCONY</text>
+                  <text x="58" y="78" fill="#294634" font-family="Source Code Pro, monospace" font-size="11">3200 × 1350 mm</text>
+
+                  <!-- BALCONY B (Right Compact Balcony) -->
+                  <rect x="500" y="34" width="280" height="126" rx="8" fill="#FFEEE1" stroke="#7B5734" stroke-width="2.5"></rect>
+                  <text x="518" y="60" fill="#462A0A" font-family="Poppins, sans-serif" font-size="13" font-weight="700">BALCONY B · COMPACT</text>
+                  <text x="518" y="78" fill="#7B5734" font-family="Source Code Pro, monospace" font-size="11">1800 × 1200 mm</text>
+
+                  <!-- Detach & Roll Transfer Path (Balcony A -> Balcony B) -->
+                  <path id="bp-transfer-path" d="M 380 96 C 430 96, 455 245, 555 245 C 625 245, 645 145, 645 120" fill="none" stroke="#7B5734" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#bp-arrow)"></path>
+                  <rect x="370" y="228" width="205" height="30" rx="15" fill="#FFEEE1" stroke="#7B5734" stroke-width="1.5"></rect>
+                  <text x="472" y="247" text-anchor="middle" fill="#462A0A" font-family="Poppins, sans-serif" font-size="11" font-weight="600">Detach 1 Pin · Roll to Balcony B</text>
+
+                  <!-- Dynamic Rack Panels Group (updated by JS) -->
+                  <g id="bp-panels-layer"></g>
+                </svg>
+              </div>
+
+              <!-- Visual Compatibility Breakdown -->
+              <div class="lg:col-span-4 p-gutter-lg flex flex-col justify-between gap-gutter-md bg-light-surface-container-lowest">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span id="bp-badge-mode" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">2-BALCONY SPLIT FIT</span>
+                    <span class="font-mono text-mono-sm text-light-tertiary">3 PANELS TOTAL</span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="p-gutter-md rounded-xl bg-light-surface-container border border-light-outline-variant flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">turn_right</span>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span id="bp-balcony-a-title" class="font-headline text-title-md text-light-primary">Balcony A: L-Shape (2 Panels)</span>
+                        <span id="bp-balcony-a-desc" class="font-body text-body-sm text-light-on-surface-variant">90° hinged corner tuck · leaves 75% floor open.</span>
+                      </div>
+                    </div>
+
+                    <div class="p-gutter-md rounded-xl bg-light-tertiary-container border border-light-outline-variant flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-light-tertiary text-title-lg shrink-0" aria-hidden="true">view_column</span>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span id="bp-balcony-b-title" class="font-headline text-title-md text-light-primary">Balcony B: 1 Detached Panel</span>
+                        <span id="bp-balcony-b-desc" class="font-body text-body-sm text-light-on-surface-variant">750 × 450 mm footprint · fits narrow bedroom ledges.</span>
+                      </div>
+                    </div>
+
+                    <div class="p-gutter-md rounded-xl bg-light-surface border border-light-outline-variant flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">join_inner</span>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-headline text-title-md text-light-primary">Tool-Free Quick-Release Pin</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">Pull brass pin, roll on swivel casters, lock in 30 sec.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" id="btn-sync-3d-lshape" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-30 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">3d_rotation</span>
+                  <span>Preview L-Shape in 3D Studio</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 3D SENSOR INTELLIGENCE LAB -->
+      <section id="sensor-intelligence" class="py-gutter-xl border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-tertiary uppercase tracking-widest">AI Sensor Pod · 3D Interactive Lab</span>
+              <h2 class="font-display text-headline-md text-light-primary">Growth Hyperlapse, Pest Scan, Bird ID &amp; Climate AI</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="3D Sensor Lab modes">
+              <button type="button" data-sensor-mode="hyperlapse" class="sensor-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">timelapse</span>
+                <span>Hyperlapse Growth</span>
+              </button>
+              <button type="button" data-sensor-mode="pest" class="sensor-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">pest_control</span>
+                <span>Pest UV Scan</span>
+              </button>
+              <button type="button" data-sensor-mode="bird" class="sensor-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+                <span>Bird Call ID</span>
+              </button>
+              <button type="button" data-sensor-mode="climate" class="sensor-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">partly_cloudy_day</span>
+                <span>Climate AI</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Left: Live 3D Sensor Viewport -->
+              <div class="lg:col-span-7 relative bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant">
+                <div id="sensor-3d-mount" class="w-full h-[420px] lg:h-[470px] cursor-grab active:cursor-grabbing"></div>
+
+                <!-- Top-left Live Sensor HUD Badge -->
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-gutter-xs pointer-events-none">
+                  <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-primary animate-pulse"></span>
+                    <span id="sensor-3d-hud" class="font-mono text-mono-sm text-light-primary">HYPERLAPSE · DAY 18 / 45</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">Drag to Orbit 3D</span>
+                </div>
+
+                <!-- Bottom Interactive Controls Overlay -->
+                <div class="absolute bottom-4 left-4 right-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-sm shadow-sm">
+                  <!-- Mode 1: Hyperlapse Controls -->
+                  <div id="ctrl-hyperlapse" class="flex flex-wrap items-center gap-gutter-sm">
+                    <button type="button" id="btn-hyperlapse-play" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change shrink-0">
+                      <span id="icon-hyperlapse-play" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+                      <span id="label-hyperlapse-play">Pause</span>
+                    </button>
+                    <div class="flex-1 min-w-[160px] flex items-center gap-gutter-xs">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">D1</span>
+                      <input id="slider-hyperlapse" type="range" min="1" max="45" value="18" class="w-full accent-light-primary cursor-pointer" aria-label="Plant growth day hyperlapse scrubber">
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">D45</span>
+                    </div>
+                  </div>
+
+                  <!-- Mode 2: Pest Scan Controls -->
+                  <div id="ctrl-pest" class="hidden flex-wrap items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-body-sm text-light-on-surface-variant">UV macro lens locked onto lower canopy</span>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" id="btn-pest-scan" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+                        <span>UV Scan Leaf</span>
+                      </button>
+                      <button type="button" id="btn-pest-treat" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+                        <span>Apply Neem Mist</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Mode 3: Bird Call Controls -->
+                  <div id="ctrl-bird" class="hidden flex-wrap items-center justify-between gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <button type="button" data-bird="sunbird" class="bird-species-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">Purple Sunbird</button>
+                      <button type="button" data-bird="bulbul" class="bird-species-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Red Bulbul</button>
+                      <button type="button" data-bird="tailorbird" class="bird-species-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Tailorbird</button>
+                    </div>
+                    <button type="button" id="btn-bird-call" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                      <span>Play Call &amp; ID</span>
+                    </button>
+                  </div>
+
+                  <!-- Mode 4: Climate AI Controls -->
+                  <div id="ctrl-climate" class="hidden flex-wrap items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Simulate upcoming micro-climate:</span>
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <button type="button" data-climate="storm" class="climate-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">Monsoon Storm</button>
+                      <button type="button" data-climate="heat" class="climate-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Heatwave 39°C</button>
+                      <button type="button" data-climate="dew" class="climate-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Morning Dew</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Dynamic Visual Feedback & Sensor Telemetry -->
+              <div class="lg:col-span-5 p-gutter-lg flex flex-col justify-between gap-gutter-md bg-light-surface-container-lowest">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span id="sensor-panel-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">45-DAY TIME-LAPSE</span>
+                    <span id="sensor-panel-metric" class="font-mono text-mono-sm text-light-tertiary">HEIGHT: 18 CM</span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 id="sensor-panel-title" class="font-headline text-headline-sm text-light-primary">Complete Plant Growth Hyperlapse</h3>
+                    <p id="sensor-panel-desc" class="font-body text-body-sm text-light-on-surface-variant">Daily top-down &amp; side captures stitch into a smooth 45-day growth reel so busy owners never miss a bloom.</p>
+                  </div>
+
+                  <!-- 3 Visual Feedback Cards (updated per mode) -->
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="p-gutter-md rounded-xl bg-light-surface-container border border-light-outline-variant flex items-start gap-gutter-sm">
+                      <span id="sensor-card1-icon" class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">eco</span>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span id="sensor-card1-title" class="font-headline text-title-md text-light-primary">Stage: Vegetative Leafing</span>
+                        <span id="sensor-card1-desc" class="font-body text-body-sm text-light-on-surface-variant">12 active leaves · stem thickness +42% since Day 1.</span>
+                      </div>
+                    </div>
+
+                    <div class="p-gutter-md rounded-xl bg-light-tertiary-container border border-light-outline-variant flex items-start gap-gutter-sm">
+                      <span id="sensor-card2-icon" class="material-symbols-outlined text-light-tertiary text-title-lg shrink-0" aria-hidden="true">movie</span>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span id="sensor-card2-title" class="font-headline text-title-md text-light-primary">Auto-Stitched Hyperlapse Reel</span>
+                        <span id="sensor-card2-desc" class="font-body text-body-sm text-light-on-surface-variant">60s shareable video generated every Sunday morning.</span>
+                      </div>
+                    </div>
+
+                    <div class="p-gutter-md rounded-xl bg-light-surface border border-light-outline-variant flex items-start gap-gutter-sm">
+                      <span id="sensor-card3-icon" class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">notifications_active</span>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span id="sensor-card3-title" class="font-headline text-title-md text-light-primary">Instant Care Feedback</span>
+                        <span id="sensor-card3-desc" class="font-body text-body-sm text-light-on-surface-variant">Alerts you only when pruning, harvest, or misting is due.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Acoustic / Growth Progress Visual Bar -->
+                <div class="p-gutter-md rounded-xl bg-light-primary-container border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span id="sensor-footer-label" class="font-label text-label-md text-light-on-primary-container">Growth Progress</span>
+                    <span id="sensor-footer-sub" class="font-mono text-mono-sm text-light-primary">DAY 18 · OPTIMAL VIGOR</span>
+                  </div>
+                  <span id="sensor-footer-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-mono text-mono-sm">40%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONVERSION CTA BANNER -->
+      <section class="py-gutter-xl bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin">
+          <div class="bg-light-primary-container border border-light-outline-variant rounded-2xl p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="font-label text-label-md text-light-on-primary-container uppercase tracking-widest">Ready for Your Apartment</span>
+              <h2 class="font-display text-headline-md text-light-on-primary-container">Configure Your Balcony Rack &amp; Smart Care Plan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Pair your modular rack with climate-matched Indian plants, automated drip scheduling, and seasonal gardener visits.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <a href="../baga-plants/BagaPlantSelection.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface transition-colors duration-state-change">
+                <span>Browse Plant Atlas</span>
+              </a>
+              <a href="../baga-smart-care/BagaSmartCare.html#booking" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-30 transition-colors duration-state-change">
+                <span>Book Balcony Setup</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SHARED MULTI-PAGE FOOTER -->
+    <footer class="bg-light-primary text-light-on-primary py-gutter-xl border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-white">BAGA — Grow. Bloom. Connect.</span>
+          <span class="font-body text-body-sm text-primary-90">Balcony transformation &amp; connected gardening service for urban Indian homes.</span>
+        </div>
+        <div class="flex flex-wrap gap-gutter-md font-label text-label-md text-primary-90">
+          <a href="../baga-website/BagaWebsite.html" class="hover:text-white">3D Story</a>
+          <a href="../baga-story/BagaStoryProblem.html" class="hover:text-white">Research &amp; Pollution</a>
+          <a href="../baga-studio-nectar/BagaStudioNectarFlow.html" class="hover:text-white">3D Studio</a>
+          <a href="../baga-smart-care/BagaSmartCare.html#booking" class="hover:text-white">Book Assessment</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) { mobileMenu.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+          else { mobileMenu.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+
+      // AUDIO & VOICE FOR BEE BOX HONEY BENEFITS
+      var soundEnabled = true;
+      var audioCtx = null;
+      var lastBeeAudioTime = 0;
+
+      function unlockAudio() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      ['pointerdown', 'touchstart', 'click'].forEach(function (ev) {
+        window.addEventListener(ev, unlockAudio, { passive: true });
+      });
+
+      function playChime(freqs) {
+        if (!soundEnabled) return;
+        try {
+          var ctx = unlockAudio();
+          if (!ctx) return;
+          var now = ctx.currentTime + 0.01;
+          freqs.forEach(function (f, i) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.08);
+            gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.26);
+          });
+        } catch (e) {}
+      }
+
+      function speakBeeBenefits(force) {
+        if (!soundEnabled) return;
+        var now = Date.now();
+        if (!force && now - lastBeeAudioTime < 4500) return;
+        lastBeeAudioTime = now;
+        playChime([523.25, 659.25, 783.99]);
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            var text = 'BAGA Bee Box honey benefits! One: natural immunity from raw balcony honey. Two: two times pollination for herbs and blooms. Three: gentle zero-sting urban bees.';
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 1.06;
+            utter.pitch = 1.45;
+            utter.volume = 0.95;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+      }
+
+      // 3D SCENE SETUP (Matched to IMG_6980.jpg)
+      var mount = document.getElementById('rack-3d-mount');
+      if (!mount || typeof THREE === 'undefined') return;
+
+      var renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch (e) {
+        mount.innerHTML = '<div class="w-full h-full flex items-center justify-center p-6"><p class="font-body text-body-md text-light-on-surface-variant">3D WebGL active in hardware-accelerated browsers.</p></div>';
+        return;
+      }
+
+      var w = mount.clientWidth || 960;
+      var h = mount.clientHeight || 640;
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.domElement.className = 'webgl-canvas w-full h-full block cursor-grab active:cursor-grabbing';
+      mount.appendChild(renderer.domElement);
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xEAE6DD);
+
+      var camera = new THREE.PerspectiveCamera(35, w / h, 0.1, 60);
+
+      // Natural Studio + Warm Balcony Daylight
+      var hemiLight = new THREE.HemisphereLight(0xFFFDF8, 0x99A098, 0.78);
+      scene.add(hemiLight);
+
+      var sunLight = new THREE.DirectionalLight(0xFFF7EA, 1.25);
+      sunLight.position.set(4.2, 6.8, 4.5);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 0.5;
+      sunLight.shadow.camera.far = 20;
+      sunLight.shadow.camera.left = -3.8;
+      sunLight.shadow.camera.right = 3.8;
+      sunLight.shadow.camera.top = 3.8;
+      sunLight.shadow.camera.bottom = -3.8;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      var rimLight = new THREE.DirectionalLight(0xDCE8E0, 0.48);
+      rimLight.position.set(-4.0, 3.2, -3.0);
+      scene.add(rimLight);
+
+      // Realistic Materials (IMG_6980.jpg palette: matte charcoal frame, dark polymer, warm oak wood, stainless casters/pipes, translucent tank, lush botanicals)
+      var mats = {
+        frame: new THREE.MeshStandardMaterial({ color: 0x2F3432, metalness: 0.52, roughness: 0.42 }),
+        frameWire: new THREE.MeshStandardMaterial({ color: 0x454B48, metalness: 0.65, roughness: 0.35 }),
+        polymerDark: new THREE.MeshStandardMaterial({ color: 0x232725, metalness: 0.1, roughness: 0.58 }),
+        woodOak: new THREE.MeshStandardMaterial({ color: 0x9E734B, metalness: 0.04, roughness: 0.64 }),
+        woodLight: new THREE.MeshStandardMaterial({ color: 0xC69F73, metalness: 0.04, roughness: 0.62 }),
+        stainless: new THREE.MeshStandardMaterial({ color: 0xD8DCDC, metalness: 0.88, roughness: 0.22 }),
+        rubber: new THREE.MeshStandardMaterial({ color: 0x1A1C1B, metalness: 0.05, roughness: 0.82 }),
+        tankGlass: new THREE.MeshStandardMaterial({ color: 0xCFE2E8, transparent: true, opacity: 0.45, roughness: 0.15 }),
+        waterBlue: new THREE.MeshStandardMaterial({ color: 0x3894B8, transparent: true, opacity: 0.72, roughness: 0.1 }),
+        pipeBase: new THREE.MeshStandardMaterial({ color: 0x5E686C, metalness: 0.55, roughness: 0.35 }),
+        pipeActive: new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0284C7, emissiveIntensity: 0.65, roughness: 0.2 }),
+        soil: new THREE.MeshStandardMaterial({ color: 0x382A20, roughness: 0.94 }),
+        leafDeep: new THREE.MeshStandardMaterial({ color: 0x254D32, roughness: 0.65 }),
+        leafMid: new THREE.MeshStandardMaterial({ color: 0x3F7641, roughness: 0.58 }),
+        leafBright: new THREE.MeshStandardMaterial({ color: 0x62964B, roughness: 0.55 }),
+        mossBase: new THREE.MeshStandardMaterial({ color: 0x3B6934, roughness: 0.85 }),
+        mossTip: new THREE.MeshStandardMaterial({ color: 0x5E8E46, roughness: 0.8 }),
+        flowerPurple: new THREE.MeshStandardMaterial({ color: 0x8B5CF6, roughness: 0.45 }),
+        flowerYellow: new THREE.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.45 }),
+        beeYellow: new THREE.MeshStandardMaterial({ color: 0xFBBF24, roughness: 0.3 }),
+        beeDark: new THREE.MeshStandardMaterial({ color: 0x1F2937, roughness: 0.4 }),
+        wingGlass: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.65 }),
+        floorBalcony: new THREE.MeshStandardMaterial({ color: 0xDCD5C8, roughness: 0.82 }),
+        wallBalcony: new THREE.MeshStandardMaterial({ color: 0xF4F1EA, roughness: 0.88 }),
+        indoorWall: new THREE.MeshStandardMaterial({ color: 0xF8F7F3, roughness: 0.9 }),
+        indoorFloor: new THREE.MeshStandardMaterial({ color: 0xD2C3AE, roughness: 0.72 }),
+        glassRail: new THREE.MeshStandardMaterial({ color: 0xB8D0D6, transparent: true, opacity: 0.24, roughness: 0.1 })
+      };
+
+      // Environments: Balcony vs Indoor Moss Wall Showcase
+      var balconyEnv = new THREE.Group();
+      scene.add(balconyEnv);
+
+      var bFloor = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.08, 4.4), mats.floorBalcony);
+      bFloor.position.set(0, -0.04, 0.3);
+      bFloor.receiveShadow = true;
+      balconyEnv.add(bFloor);
+
+      var bGrid = new THREE.GridHelper(6.6, 16, 0xBDB5A8, 0xCCC5B8);
+      bGrid.position.set(0, 0.002, 0.3);
+      balconyEnv.add(bGrid);
+
+      var bBackWall = new THREE.Mesh(new THREE.BoxGeometry(6.6, 2.9, 0.14), mats.wallBalcony);
+      bBackWall.position.set(0, 1.45, -1.8);
+      bBackWall.receiveShadow = true;
+      balconyEnv.add(bBackWall);
+
+      var bRailTop = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.045, 0.055), mats.frame);
+      bRailTop.position.set(0, 1.06, 2.45);
+      balconyEnv.add(bRailTop);
+      var bRailGlass = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.94, 0.015), mats.glassRail);
+      bRailGlass.position.set(0, 0.55, 2.45);
+      balconyEnv.add(bRailGlass);
+
+      var indoorEnv = new THREE.Group();
+      indoorEnv.visible = false;
+      scene.add(indoorEnv);
+      var iFloor = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.08, 4.0), mats.indoorFloor);
+      iFloor.position.set(0, -0.04, 0.2);
+      iFloor.receiveShadow = true;
+      var iWall = new THREE.Mesh(new THREE.BoxGeometry(6.0, 3.0, 0.14), mats.indoorWall);
+      iWall.position.set(0, 1.5, -0.8);
+      iWall.receiveShadow = true;
+      indoorEnv.add(iFloor, iWall);
+
+      // Interactive State & Registries
+      var rackRoot = new THREE.Group();
+      scene.add(rackRoot);
+
+      var interactiveMeshes = [];
+      var trayRegistry = [];
+      var pipeMeshes = [];
+      var waterDroplets = [];
+      var beeActors = [];
+      var explodeItems = [];
+      var framePanels = [];
+      var hingeMarkers = [];
+      var mossWallRef = null;
+      var beeBoxRef = null;
+      var sensorUnitRef = null;
+      var sensorLensRef = null;
+      var plantClumps = [];
+      var uvScanActive = false;
+      var uvTargetIndex = 0;
+
+      var plantDiagnostics = [
+        { name: 'Tulsi · Magnified', status: 'UV SCAN: EARLY APHID RISK', guide: 'Preventive: Mist neem oil (2 ml/L) under leaves.', voice: 'Tulsi scan: Early aphid risk detected. Preventive method: mist neem oil two milliliters per liter under leaves.' },
+        { name: 'Mint · Magnified', status: 'UV SCAN: LOW MOISTURE', guide: 'Preventive: Run 15s drip cycle & mulch soil.', voice: 'Mint scan: Low moisture detected. Preventive method: run fifteen second drip cycle.' },
+        { name: 'Marigold · Magnified', status: 'UV SCAN: 98% HEALTHY', guide: 'Preventive: Optimal bloom · attracts pollinators.', voice: 'Marigold scan: Ninety eight percent healthy. Optimal bloom.' },
+        { name: 'Basil · Magnified', status: 'UV SCAN: MILDEW WATCH', guide: 'Preventive: Increase airflow & avoid leaf wetting.', voice: 'Basil scan: Early mildew watch. Preventive method: water at root base only.' }
+      ];
+
+      // Volumetric UV-Violet Light Beam & Magnifying Halo Ring
+      var uvBeamMat = new THREE.MeshBasicMaterial({
+        color: 0xA855F7,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      var uvBeamCone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.0, 24, 1, true), uvBeamMat);
+      uvBeamCone.visible = false;
+      scene.add(uvBeamCone);
+
+      var uvHaloMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(0.11, 0.008, 12, 32),
+        new THREE.MeshBasicMaterial({ color: 0xC084FC, transparent: true, opacity: 0.9 })
+      );
+      uvHaloMesh.rotation.x = Math.PI / 2;
+      uvHaloMesh.visible = false;
+      scene.add(uvHaloMesh);
+
+      var activeHoveredTray = null;
+      var dripFlowActive = false;
+      var beeActive = false;
+      var mossIndoorMode = false;
+      var framesDetached = false;
+      var detachCurr = 0;
+      var explodeTarget = 0;
+      var explodeCurr = 0;
+
+      function tagInteractive(obj, type, label) {
+        obj.traverse(function (c) {
+          if (c.isMesh) {
+            c.userData.interactiveType = type;
+            c.userData.interactiveLabel = label;
+            interactiveMeshes.push(c);
+          }
+        });
+      }
+
+      function addExplode(mesh, vec) {
+        explodeItems.push({ mesh: mesh, base: mesh.position.clone(), dir: vec.clone() });
+      }
+
+      // Naturalistic Leafy Botanicals (layered organic clusters + trailing vines)
+      function addNaturalPlants(parent, style, width) {
+        var g = new THREE.Group();
+        var count = style === 'bushy' ? 7 : 5;
+        for (var i = 0; i < count; i++) {
+          var px = (i / (count - 1) - 0.5) * (width - 0.16);
+          var pz = ((i % 2) - 0.5) * 0.08;
+          var clump = new THREE.Group();
+          clump.position.set(px, 0.09, pz);
+          for (var l = 0; l < 6; l++) {
+            var leafGeo = new THREE.ConeGeometry(0.048, 0.12, 5);
+            var leaf = new THREE.Mesh(leafGeo, l % 2 === 0 ? mats.leafMid : mats.leafBright);
+            var ang = (l / 6) * Math.PI * 2 + i * 0.5;
+            leaf.position.set(Math.cos(ang) * 0.035, 0.04 + (l % 3) * 0.025, Math.sin(ang) * 0.035);
+            leaf.rotation.z = Math.cos(ang) * 0.55;
+            leaf.rotation.x = Math.sin(ang) * 0.55;
+            leaf.castShadow = true;
+            clump.add(leaf);
+          }
+          if (style === 'flowering' && i % 2 === 0) {
+            var fl = new THREE.Mesh(new THREE.DodecahedronGeometry(0.028, 0), i % 4 === 0 ? mats.flowerPurple : mats.flowerYellow);
+            fl.position.set(0, 0.12, 0);
+            clump.add(fl);
+          }
+          plantClumps.push(clump);
+          g.add(clump);
+        }
+        // Trailing vines on edges
+        if (style === 'bushy') {
+          [-0.22, 0.18].forEach(function (vx) {
+            for (var v = 0; v < 4; v++) {
+              var vl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), mats.leafDeep);
+              vl.scale.set(1.2, 0.6, 0.9);
+              vl.position.set(vx, 0.08 - v * 0.035, 0.16 + v * 0.012);
+              g.add(vl);
+            }
+          });
+        }
+        parent.add(g);
+      }
+
+      // Create Slide-Rail Planter Tray (Dark Polymer or Warm Oak Wood-Slat)
+      function createPlanterTray(yPos, isWood, plantStyle, panelW) {
+        var tray = new THREE.Group();
+        tray.position.set(0, yPos, 0);
+
+        // Stainless slide rails
+        [-panelW / 2 + 0.032, panelW / 2 - 0.032].forEach(function (rx) {
+          var rail = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.016, 0.38), mats.stainless);
+          rail.position.set(rx, 0, 0);
+          tray.add(rail);
+        });
+
+        // Catch tray
+        var catchT = new THREE.Mesh(new THREE.BoxGeometry(panelW - 0.08, 0.02, 0.36), mats.polymerDark);
+        catchT.position.set(0, -0.025, 0);
+        catchT.castShadow = true;
+        tray.add(catchT);
+
+        // Planter body
+        var bodyMat = isWood ? mats.woodOak : mats.polymerDark;
+        var tub = new THREE.Mesh(new THREE.BoxGeometry(panelW - 0.09, 0.135, 0.34), bodyMat);
+        tub.position.set(0, 0.058, 0);
+        tub.castShadow = true;
+        tub.receiveShadow = true;
+        tray.add(tub);
+
+        // Front handle groove
+        var handle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.022, 0.016), mats.frame);
+        handle.position.set(0, 0.085, 0.172);
+        tray.add(handle);
+
+        // Soil
+        var soil = new THREE.Mesh(new THREE.BoxGeometry(panelW - 0.12, 0.025, 0.30), mats.soil);
+        soil.position.set(0, 0.118, 0);
+        tray.add(soil);
+
+        addNaturalPlants(tray, plantStyle, panelW - 0.1);
+
+        var entry = { group: tray, baseY: yPos, baseZ: 0, currZ: 0 };
+        trayRegistry.push(entry);
+        tagInteractive(tray, 'tray', 'Slide-Rail Planter Tray (Hover/Touch to Slide Out)');
+        tray.traverse(function (c) { if (c.isMesh) c.userData.trayRef = entry; });
+        return tray;
+      }
+
+      // Create Vertical Moss Wall Module (as in IMG_6980.jpg)
+      function createMossWall(yPos) {
+        var mw = new THREE.Group();
+        mw.position.set(0, yPos, 0);
+        var backing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.05), mats.polymerDark);
+        backing.castShadow = true;
+        mw.add(backing);
+        // Textured lush moss cushions
+        for (var r = -2; r <= 2; r++) {
+          for (var c = -2; c <= 2; c++) {
+            var puff = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055, 1), (r + c) % 2 === 0 ? mats.mossBase : mats.mossTip);
+            puff.scale.set(1.0, 1.0, 0.65);
+            puff.position.set(c * 0.072, r * 0.072, 0.032);
+            puff.castShadow = true;
+            mw.add(puff);
+          }
+        }
+        mossWallRef = mw;
+        tagInteractive(mw, 'moss', 'Moss Wall (Hover/Click for Clean Indoor Showcase)');
+        addExplode(mw, new THREE.Vector3(0.2, 0.1, 0.25));
+        return mw;
+      }
+
+      // Create BAGA Bee Box (Wood-slat Pollinator Habitat, Top-Right Panel)
+      function createBeeBox(yPos) {
+        var bb = new THREE.Group();
+        bb.position.set(0, yPos, 0);
+        var box = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 0.22), mats.woodLight);
+        box.castShadow = true;
+        var roof = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.03, 0.26), mats.woodOak);
+        roof.position.y = 0.155;
+        bb.add(box, roof);
+
+        // Pollinator slots
+        for (var s = -0.08; s <= 0.08; s += 0.04) {
+          var slot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.012, 0.015), mats.polymerDark);
+          slot.position.set(0, s, 0.112);
+          bb.add(slot);
+        }
+
+        // Animated 3D Honeybees (hidden until triggered)
+        for (var b = 0; b < 6; b++) {
+          var bee = new THREE.Group();
+          var body = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), mats.beeYellow);
+          body.scale.set(1.4, 1, 1);
+          var stripe = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.024, 0.024), mats.beeDark);
+          var wL = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.003, 0.026), mats.wingGlass);
+          wL.position.set(0, 0.014, 0.014);
+          var wR = wL.clone();
+          wR.position.z = -0.014;
+          bee.add(body, stripe, wL, wR);
+          bee.visible = false;
+          bb.add(bee);
+          beeActors.push({ mesh: bee, phase: b * 1.1, radius: 0.15 + b * 0.03 });
+        }
+
+        beeBoxRef = bb;
+        tagInteractive(bb, 'beebox', 'BAGA Bee Box (Hover/Click for 3 Honey Benefits & Audio)');
+        addExplode(bb, new THREE.Vector3(0.24, 0.2, 0.28));
+        return bb;
+      }
+
+      // Create Water Reservoir & Distribution Pipes (Center Panel Bottom, matching IMG_6980.jpg)
+      function createWaterSystem() {
+        var wg = new THREE.Group();
+        wg.position.set(0, 0.22, 0);
+
+        var tank = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.24, 0.34), mats.polymerDark);
+        tank.castShadow = true;
+        wg.add(tank);
+
+        // Translucent front sight window
+        var sightWin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.16, 0.02), mats.tankGlass);
+        sightWin.position.set(0.18, 0, 0.172);
+        var waterLvl = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.11, 0.016), mats.waterBlue);
+        waterLvl.position.set(0.18, -0.02, 0.175);
+        wg.add(sightWin, waterLvl);
+
+        // U-bend stainless/pipe risers up to all trays
+        var riserL = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.46, 10), mats.pipeBase);
+        riserL.position.set(-0.26, 0.72, -0.14);
+        var riserR = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.46, 10), mats.pipeBase);
+        riserR.position.set(0.26, 0.72, -0.14);
+        wg.add(riserL, riserR);
+        pipeMeshes.push(riserL, riserR);
+
+        [0.42, 0.90, 1.38].forEach(function (py) {
+          var crossPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.54, 8), mats.pipeBase);
+          crossPipe.rotation.z = Math.PI / 2;
+          crossPipe.position.set(0, py, -0.14);
+          wg.add(crossPipe);
+          pipeMeshes.push(crossPipe);
+        });
+
+        // Animated water droplets along pipes
+        for (var d = 0; d < 12; d++) {
+          var drop = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), mats.waterBlue);
+          drop.visible = false;
+          wg.add(drop);
+          waterDroplets.push({ mesh: drop, t: d / 12, side: d % 2 === 0 ? -0.26 : 0.26 });
+        }
+
+        tagInteractive(wg, 'water', 'Water Reservoir & Drip Pipes (Hover/Click to Start Water Flow)');
+        addExplode(wg, new THREE.Vector3(0, -0.08, 0.35));
+        return wg;
+      }
+
+      // Build One Complete Detachable Steel/Aluminium Panel Frame with Casters (750 x 450 x 2000 mm)
+      function createPanelFrame(panelRole) {
+        var panel = new THREE.Group();
+        var W = 0.75, D = 0.45, H = 2.00;
+        var postW = 0.032;
+
+        // 4 Vertical Uprights + Lockable Swivel Casters
+        [
+          [-W / 2 + postW / 2, -D / 2 + postW / 2],
+          [W / 2 - postW / 2, -D / 2 + postW / 2],
+          [-W / 2 + postW / 2, D / 2 - postW / 2],
+          [W / 2 - postW / 2, D / 2 - postW / 2]
+        ].forEach(function (xy) {
+          var post = new THREE.Mesh(new THREE.BoxGeometry(postW, H - 0.08, postW), mats.frame);
+          post.position.set(xy[0], H / 2 + 0.04, xy[1]);
+          post.castShadow = true;
+          post.receiveShadow = true;
+          panel.add(post);
+
+          // Heavy-duty Swivel Caster Wheel
+          var fork = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.034, 0.028), mats.stainless);
+          fork.position.set(xy[0], 0.048, xy[1]);
+          var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.022, 16), mats.rubber);
+          wheel.rotation.z = Math.PI / 2;
+          wheel.position.set(xy[0], 0.028, xy[1]);
+          panel.add(fork, wheel);
+        });
+
+        // Horizontal Frame Bars & Wire Ladder Rungs
+        [0.10, 0.56, 1.02, 1.48, 1.94].forEach(function (ry) {
+          [-W / 2 + postW / 2, W / 2 - postW / 2].forEach(function (sx) {
+            var sBar = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.024, D - postW), mats.frame);
+            sBar.position.set(sx, ry, 0);
+            panel.add(sBar);
+          });
+          var bBar = new THREE.Mesh(new THREE.BoxGeometry(W - postW, 0.022, 0.022), mats.frame);
+          bBar.position.set(0, ry, -D / 2 + postW / 2);
+          panel.add(bBar);
+        });
+        var topFront = new THREE.Mesh(new THREE.BoxGeometry(W - postW, 0.026, 0.026), mats.frame);
+        topFront.position.set(0, 1.94, D / 2 - postW / 2);
+        panel.add(topFront);
+
+        // Rear Wire Grid Rungs
+        for (var wy = 0.32; wy <= 1.78; wy += 0.14) {
+          var wire = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, W - 0.06, 6), mats.frameWire);
+          wire.rotation.z = Math.PI / 2;
+          wire.position.set(0, wy, -D / 2 + 0.02);
+          panel.add(wire);
+        }
+
+        // Populate exact modules per IMG_6980.jpg
+        if (panelRole === 'left') {
+          panel.add(createPlanterTray(0.14, false, 'bushy', W));
+          panel.add(createPlanterTray(0.60, true, 'bushy', W));
+          panel.add(createMossWall(1.18));
+          panel.add(createPlanterTray(1.54, false, 'flowering', W));
+        } else if (panelRole === 'center') {
+          panel.add(createWaterSystem());
+          panel.add(createPlanterTray(0.64, true, 'bushy', W));
+          panel.add(createPlanterTray(1.10, false, 'flowering', W));
+          panel.add(createPlanterTray(1.56, false, 'bushy', W));
+          panel.add(createSensorUnit());
+        } else {
+          panel.add(createPlanterTray(0.14, true, 'bushy', W));
+          panel.add(createMossWall(0.86));
+          panel.add(createBeeBox(1.56));
+        }
+
+        return panel;
+      }
+
+      // AI UV Plant Health & Pest Sensor Unit (mounted on top-center bar)
+      function createSensorUnit() {
+        var sg = new THREE.Group();
+        sg.position.set(0, 1.96, 0.16);
+
+        // Brushed-steel mounting bracket
+        var bracket = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.07), mats.stainless);
+        bracket.position.set(0, 0.02, -0.02);
+
+        // Matte-charcoal sensor pod housing
+        var pod = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.065, 0.085), mats.polymerDark);
+        pod.position.set(0, -0.02, 0.01);
+        pod.rotation.x = 0.38;
+        pod.castShadow = true;
+
+        // Glowing UV-Violet Optical Lens
+        var uvLensMat = new THREE.MeshStandardMaterial({
+          color: 0xA855F7,
+          emissive: 0x7E22CE,
+          emissiveIntensity: 0.9,
+          roughness: 0.15,
+          metalness: 0.3
+        });
+        var lens = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 16), uvLensMat);
+        lens.rotation.x = Math.PI / 2 + 0.38;
+        lens.position.set(0, -0.04, 0.045);
+
+        // Telemetry antenna
+        var ant = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.08, 8), mats.stainless);
+        ant.position.set(0.045, 0.04, -0.01);
+
+        sg.add(bracket, pod, lens, ant);
+        sensorUnitRef = sg;
+        sensorLensRef = lens;
+        tagInteractive(sg, 'sensor', 'AI UV Plant Sensor (Hover or Click to Scan Plants & Pests)');
+        return sg;
+      }
+
+      // Prominent 90/180-Degree Industrial Hinge & Quick-Release Brass Locking Pin
+      var hingeBrassMat = new THREE.MeshStandardMaterial({ color: 0xD99B38, metalness: 0.72, roughness: 0.25 });
+      var hingeCollars = [];
+
+      function createHinge(angleSpan) {
+        var hg = new THREE.Group();
+
+        // Heavy-duty wrap-around steel clamp collars gripping both adjacent posts
+        var collarL = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.088, 0.055), mats.frame);
+        collarL.position.set(-0.042, 0, 0);
+        collarL.castShadow = true;
+
+        var collarR = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.088, 0.055), mats.frame);
+        collarR.position.set(0.042, 0, 0);
+        collarR.castShadow = true;
+
+        // Horizontal hinge arms linking collars to the central pivot knuckle
+        var armL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.036, 0.024), mats.stainless);
+        armL.position.set(-0.022, 0.015, 0.02);
+        var armR = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.036, 0.024), mats.stainless);
+        armR.position.set(0.022, -0.015, 0.02);
+
+        // Central brushed-steel pivot knuckle barrel
+        var barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.115, 14), mats.stainless);
+        barrel.position.set(0, 0, 0.024);
+        barrel.castShadow = true;
+
+        // 90° / 180° degree arc lock plate
+        var arcPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.008, 12, 1, false, 0, angleSpan || Math.PI * 0.75), mats.polymerDark);
+        arcPlate.position.set(0, -0.045, 0.024);
+
+        // High-visibility Brass Quick-Release T-Handle Locking Pin (animated lift on hover/detach)
+        var pinGroup = new THREE.Group();
+        pinGroup.position.set(0, 0, 0.024);
+        var pinShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.15, 12), hingeBrassMat);
+        pinShaft.position.y = 0.035;
+        var pinCap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.018, 14), hingeBrassMat);
+        pinCap.position.y = 0.105;
+        var tBar = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.068, 10), hingeBrassMat);
+        tBar.rotation.z = Math.PI / 2;
+        tBar.position.y = 0.118;
+        pinGroup.add(pinShaft, pinCap, tBar);
+
+        hg.add(collarL, collarR, armL, armR, barrel, arcPlate, pinGroup);
+        hingeCollars.push({ group: hg, pin: pinGroup, basePinY: 0, currPinY: 0 });
+        tagInteractive(hg, 'hinge', '90°/180° Quick-Release Hinge Pin (Click to Unlock & Detach Frames)');
+        return hg;
+      }
+
+      function buildRack(cfg) {
+        while (rackRoot.children.length > 0) rackRoot.remove(rackRoot.children[0]);
+        interactiveMeshes = [];
+        trayRegistry = [];
+        pipeMeshes = [];
+        waterDroplets = [];
+        beeActors = [];
+        explodeItems = [];
+        framePanels = [];
+        hingeMarkers = [];
+        hingeCollars = [];
+        mossWallRef = null;
+        beeBoxRef = null;
+        sensorUnitRef = null;
+        sensorLensRef = null;
+        plantClumps = [];
+        uvScanActive = false;
+        uvBeamCone.visible = false;
+        uvHaloMesh.visible = false;
+        var sPop = document.getElementById('sensor-popup');
+        if (sPop) sPop.setAttribute('hidden', '');
+
+        var W = 0.75, D = 0.45, gap = 0.025;
+        var hingePoints = [];
+
+        if (cfg === 'cshape') {
+          var cMid = createPanelFrame('center');
+          cMid.position.set(0, 0, -0.35);
+          var cLeft = createPanelFrame('left');
+          cLeft.rotation.y = 1.05;
+          cLeft.position.set(-W / 2 - 0.24, 0, -0.04);
+          var cRight = createPanelFrame('right');
+          cRight.rotation.y = -1.05;
+          cRight.position.set(W / 2 + 0.24, 0, -0.04);
+          rackRoot.add(cLeft, cMid, cRight);
+          framePanels.push(
+            { mesh: cLeft, base: cLeft.position.clone(), detachOffset: new THREE.Vector3(-0.48, 0, 0.28) },
+            { mesh: cMid, base: cMid.position.clone(), detachOffset: new THREE.Vector3(0, 0, -0.18) },
+            { mesh: cRight, base: cRight.position.clone(), detachOffset: new THREE.Vector3(0.48, 0, 0.28) }
+          );
+          hingePoints = [
+            { x: -W / 2 - 0.02, z: -0.35 + D / 2 - 0.02, ry: 0.52 },
+            { x: W / 2 + 0.02, z: -0.35 + D / 2 - 0.02, ry: -0.52 }
+          ];
+          document.getElementById('config-dim-pill').textContent = '2250 × 750 × 2000 mm · C-Shaped';
+        } else if (cfg === 'lshape') {
+          var lLeft = createPanelFrame('left');
+          lLeft.position.set(-W / 2 - gap / 2, 0, -0.2);
+          var lMid = createPanelFrame('center');
+          lMid.position.set(W / 2 + gap / 2, 0, -0.2);
+          var lRight = createPanelFrame('right');
+          lRight.rotation.y = -Math.PI / 2;
+          lRight.position.set(W + gap - D / 2, 0, W / 2 + gap);
+          rackRoot.add(lLeft, lMid, lRight);
+          framePanels.push(
+            { mesh: lLeft, base: lLeft.position.clone(), detachOffset: new THREE.Vector3(-0.35, 0, 0) },
+            { mesh: lMid, base: lMid.position.clone(), detachOffset: new THREE.Vector3(0, 0, -0.2) },
+            { mesh: lRight, base: lRight.position.clone(), detachOffset: new THREE.Vector3(0.35, 0, 0.3) }
+          );
+          hingePoints = [
+            { x: 0, z: -0.2 + D / 2 - 0.01, ry: 0 },
+            { x: W + gap / 2 - 0.02, z: -0.2 + D / 2, ry: -Math.PI / 4 }
+          ];
+          document.getElementById('config-dim-pill').textContent = '1500 × 1200 × 2000 mm · L-Shaped';
+        } else if (cfg === 'straight') {
+          var sLeft = createPanelFrame('left');
+          sLeft.position.set(-(W + gap), 0, 0);
+          var sMid = createPanelFrame('center');
+          sMid.position.set(0, 0, 0);
+          var sRight = createPanelFrame('right');
+          sRight.position.set(W + gap, 0, 0);
+          rackRoot.add(sLeft, sMid, sRight);
+          framePanels.push(
+            { mesh: sLeft, base: sLeft.position.clone(), detachOffset: new THREE.Vector3(-0.42, 0, 0.15) },
+            { mesh: sMid, base: sMid.position.clone(), detachOffset: new THREE.Vector3(0, 0, -0.15) },
+            { mesh: sRight, base: sRight.position.clone(), detachOffset: new THREE.Vector3(0.42, 0, 0.15) }
+          );
+          hingePoints = [
+            { x: -(W + gap) / 2, z: D / 2 - 0.02, ry: 0 },
+            { x: (W + gap) / 2, z: D / 2 - 0.02, ry: 0 }
+          ];
+          document.getElementById('config-dim-pill').textContent = '2250 × 450 × 2000 mm · Straight';
+        } else {
+          var single = createPanelFrame('center');
+          single.position.set(0, 0, 0);
+          rackRoot.add(single);
+          framePanels.push({ mesh: single, base: single.position.clone(), detachOffset: new THREE.Vector3(0, 0, 0) });
+          document.getElementById('config-dim-pill').textContent = '750 × 450 × 2000 mm · Compact';
+        }
+
+        // Place 3 heavy-duty hinges per junction (Bottom, Mid, Top) right on the corner posts
+        hingePoints.forEach(function (hp) {
+          [0.34, 1.05, 1.82].forEach(function (hy) {
+            var hg = createHinge(Math.PI * 0.75);
+            hg.position.set(hp.x, hy, hp.z);
+            hg.rotation.y = hp.ry;
+            rackRoot.add(hg);
+            hingeMarkers.push(hg);
+          });
+        });
+      }
+
+      // Camera & Orbit Controls
+      var spherical = { radius: 4.1, theta: 0.22, phi: 1.24 };
+      var targetSpherical = { radius: 4.1, theta: 0.22, phi: 1.24 };
+      var lookAtCurr = new THREE.Vector3(0, 1.0, 0);
+      var lookAtTarget = new THREE.Vector3(0, 1.0, 0);
+      var autoOrbit = false;
+
+      var hingeDemoActive = false;
+
+      var viewPresets = {
+        perspective: { r: 4.1, t: 0.22, p: 1.24, lx: 0, ly: 1.0, lz: 0, exp: 0 },
+        front: { r: 4.3, t: 0.0, p: 1.50, lx: 0, ly: 1.02, lz: 0, exp: 0 },
+        side: { r: 3.6, t: Math.PI / 2, p: 1.48, lx: 0, ly: 1.02, lz: 0, exp: 0 },
+        top: { r: 4.0, t: 0.01, p: 0.16, lx: 0, ly: 0.9, lz: 0, exp: 0 },
+        exploded: { r: 4.6, t: 0.45, p: 1.15, lx: 0, ly: 1.05, lz: 0, exp: 1.0 },
+        sensor: { r: 2.35, t: 0.18, p: 1.15, lx: 0, ly: 1.18, lz: 0.05, exp: 0 },
+        joint: { r: 0.85, t: 0.35, p: 1.18, lx: 0.395, ly: 1.82, lz: -0.145, exp: 0 },
+        water: { r: 1.3, t: 0.25, p: 1.22, lx: 0, ly: 0.32, lz: -0.2, exp: 0 },
+        bee: { r: 1.25, t: -0.3, p: 1.22, lx: 0.58, ly: 1.55, lz: 0.05, exp: 0 },
+        moss: { r: 1.45, t: 0.35, p: 1.25, lx: -0.58, ly: 1.15, lz: 0.05, exp: 0 }
+      };
+
+      function setCameraView(key) {
+        var v = viewPresets[key];
+        if (!v) return;
+        if (key === 'moss') toggleMossIndoor(true);
+        else if (mossIndoorMode) toggleMossIndoor(false);
+
+        if (key === 'water') setDripFlow(true);
+        if (key === 'bee') triggerBeeInteraction(true);
+        if (key === 'sensor') triggerSensorUVScan(true, false);
+        hingeDemoActive = (key === 'joint');
+
+        explodeTarget = v.exp;
+        document.getElementById('explode-slider').value = Math.round(v.exp * 100);
+        document.getElementById('explode-pct').textContent = Math.round(v.exp * 100) + '%';
+        targetSpherical.radius = v.r;
+        targetSpherical.theta = v.t;
+        targetSpherical.phi = v.p;
+        lookAtTarget.set(v.lx, v.ly, v.lz);
+
+        document.querySelectorAll('.view-btn').forEach(function (b) {
+          var active = b.getAttribute('data-view') === key;
+          b.className = active
+            ? 'view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'view-btn px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary-container';
+        });
+      }
+
+      function setDripFlow(state) {
+        dripFlowActive = state;
+        document.getElementById('btn-drip-flow').setAttribute('aria-pressed', String(state));
+        pipeMeshes.forEach(function (p) { p.material = state ? mats.pipeActive : mats.pipeBase; });
+        waterDroplets.forEach(function (d) { d.mesh.visible = state; });
+        if (state) playChime([523.25, 659.25, 783.99]);
+      }
+
+      function triggerBeeInteraction(state) {
+        beeActive = state;
+        var popup = document.getElementById('bee-popup');
+        if (state) {
+          var sPop = document.getElementById('sensor-popup');
+          if (sPop) sPop.setAttribute('hidden', '');
+          popup.removeAttribute('hidden');
+          beeActors.forEach(function (b) { b.mesh.visible = true; });
+          speakBeeBenefits(false);
+        } else {
+          popup.setAttribute('hidden', '');
+          beeActors.forEach(function (b) { b.mesh.visible = false; });
+        }
+      }
+
+      var lastSensorAudioTime = 0;
+      function speakSensorDiagnostic(diag, force) {
+        if (!soundEnabled || !diag) return;
+        var now = Date.now();
+        if (!force && now - lastSensorAudioTime < 2800) return;
+        lastSensorAudioTime = now;
+        playChime([783.99, 1046.5]);
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(diag.voice);
+            utter.rate = 1.06;
+            utter.pitch = 1.45;
+            utter.volume = 0.95;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+      }
+
+      function triggerSensorUVScan(state, cycleNext) {
+        var popup = document.getElementById('sensor-popup');
+        var btn = document.getElementById('btn-uv-sensor');
+        if (!state || plantClumps.length === 0) {
+          uvScanActive = false;
+          uvBeamCone.visible = false;
+          uvHaloMesh.visible = false;
+          if (popup) popup.setAttribute('hidden', '');
+          if (btn) btn.setAttribute('aria-pressed', 'false');
+          return;
+        }
+        if (cycleNext) {
+          uvTargetIndex = (uvTargetIndex + 1) % plantClumps.length;
+        }
+        uvScanActive = true;
+        uvBeamCone.visible = true;
+        uvHaloMesh.visible = true;
+        if (btn) btn.setAttribute('aria-pressed', 'true');
+
+        var beePop = document.getElementById('bee-popup');
+        if (beePop) beePop.setAttribute('hidden', '');
+
+        var diag = plantDiagnostics[uvTargetIndex % plantDiagnostics.length];
+        document.getElementById('sensor-plant-name').textContent = diag.name;
+        document.getElementById('sensor-plant-status').textContent = diag.status;
+        document.getElementById('sensor-plant-guide').textContent = diag.guide;
+        if (popup) popup.removeAttribute('hidden');
+        speakSensorDiagnostic(diag, Boolean(cycleNext));
+      }
+
+      function toggleMossIndoor(state) {
+        mossIndoorMode = state;
+        document.getElementById('btn-moss-indoor').setAttribute('aria-pressed', String(state));
+        var mPop = document.getElementById('moss-popup');
+        balconyEnv.visible = !state && document.getElementById('btn-balcony-env').getAttribute('aria-pressed') === 'true';
+        indoorEnv.visible = state;
+        scene.background.setHex(state ? 0xF5F3EE : 0xEAE6DD);
+
+        if (state) {
+          mPop.removeAttribute('hidden');
+          rackRoot.traverse(function (obj) {
+            if (obj.isMesh && mossWallRef) {
+              var isMoss = false;
+              var p = obj;
+              while (p) { if (p === mossWallRef) { isMoss = true; break; } p = p.parent; }
+              obj.visible = isMoss;
+            }
+          });
+          if (mossWallRef) {
+            var worldPos = new THREE.Vector3();
+            mossWallRef.getWorldPosition(worldPos);
+            lookAtTarget.copy(worldPos);
+            targetSpherical.radius = 1.5;
+          }
+        } else {
+          mPop.setAttribute('hidden', '');
+          rackRoot.traverse(function (obj) { if (obj.isMesh) obj.visible = true; });
+          lookAtTarget.set(0, 1.0, 0);
+          targetSpherical.radius = 4.1;
+        }
+      }
+
+      function toggleDetachFrames(state) {
+        framesDetached = state;
+        document.getElementById('btn-detach-frames').setAttribute('aria-pressed', String(state));
+        hingeMarkers.forEach(function (h) { h.visible = !state; });
+      }
+
+      // Raycasting on Hover & Click
+      var raycaster = new THREE.Raycaster();
+      var pointer = new THREE.Vector2();
+      var hoverStatus = document.getElementById('hover-status');
+      var dragging = false;
+      var lastX = 0, lastY = 0;
+
+      function runRaycast(e, isClick) {
+        var rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        var hits = raycaster.intersectObjects(interactiveMeshes, false);
+
+        if (hits.length > 0) {
+          var hit = hits[0].object;
+          var type = hit.userData.interactiveType;
+          hoverStatus.textContent = hit.userData.interactiveLabel || 'Interactive Element';
+          renderer.domElement.style.cursor = 'pointer';
+
+          if (type === 'tray') {
+            activeHoveredTray = hit.userData.trayRef || null;
+          } else {
+            activeHoveredTray = null;
+          }
+
+          if (type === 'water' && !dripFlowActive) setDripFlow(true);
+          if (type === 'beebox') triggerBeeInteraction(true);
+          if (type === 'sensor') {
+            if (!uvScanActive) triggerSensorUVScan(true, false);
+            else if (isClick) triggerSensorUVScan(true, true);
+          }
+          if (type === 'moss' && isClick) toggleMossIndoor(!mossIndoorMode);
+          if (type === 'hinge' && isClick) toggleDetachFrames(!framesDetached);
+        } else {
+          activeHoveredTray = null;
+          renderer.domElement.style.cursor = dragging ? 'grabbing' : 'grab';
+          hoverStatus.textContent = 'Hover Sensor, Tray, Hinge, Pipe, Bee Box, or Moss';
+        }
+      }
+
+      renderer.domElement.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        runRaycast(e, true);
+      });
+      renderer.domElement.addEventListener('pointermove', function (e) {
+        if (dragging) {
+          var dx = e.clientX - lastX;
+          var dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetSpherical.theta -= dx * 0.008;
+          targetSpherical.phi = Math.max(0.14, Math.min(1.56, targetSpherical.phi - dy * 0.007));
+        } else {
+          runRaycast(e, false);
+        }
+      });
+      window.addEventListener('pointerup', function () { dragging = false; });
+      renderer.domElement.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        targetSpherical.radius = Math.max(0.8, Math.min(6.8, targetSpherical.radius + e.deltaY * 0.003));
+      }, { passive: false });
+
+      // Wire Buttons & Hotspot Cards
+      document.querySelectorAll('.cfg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cfg = btn.getAttribute('data-config');
+          buildRack(cfg);
+          setCameraView('perspective');
+          document.querySelectorAll('.cfg-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'cfg-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'cfg-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change';
+          });
+        });
+      });
+
+      document.querySelectorAll('.view-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setCameraView(btn.getAttribute('data-view')); });
+      });
+
+      document.querySelectorAll('.hotspot-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var t = card.getAttribute('data-trigger');
+          if (t === 'sensor') {
+            setCameraView('sensor');
+            triggerSensorUVScan(true, true);
+          } else if (t === 'tray' && trayRegistry.length > 0) {
+            activeHoveredTray = trayRegistry[Math.floor(trayRegistry.length / 2)];
+            setTimeout(function () { activeHoveredTray = null; }, 3500);
+          } else if (t === 'hinge') {
+            setCameraView('joint');
+          } else if (t === 'water') {
+            setDripFlow(!dripFlowActive);
+            setCameraView('water');
+          } else if (t === 'bee') {
+            triggerBeeInteraction(true);
+            speakBeeBenefits(true);
+            setCameraView('bee');
+          } else if (t === 'moss') {
+            toggleMossIndoor(!mossIndoorMode);
+          }
+          mount.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      document.getElementById('btn-hero-hinge').addEventListener('click', function () {
+        if (mossIndoorMode) toggleMossIndoor(false);
+        setCameraView('joint');
+        document.getElementById('rack-studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('btn-hinge-focus').addEventListener('click', function () {
+        if (mossIndoorMode) toggleMossIndoor(false);
+        setCameraView('joint');
+      });
+
+      document.getElementById('btn-uv-sensor').addEventListener('click', function () {
+        if (mossIndoorMode) toggleMossIndoor(false);
+        var next = !uvScanActive;
+        if (next) setCameraView('sensor');
+        triggerSensorUVScan(next, false);
+      });
+      document.getElementById('btn-next-plant').addEventListener('click', function () { triggerSensorUVScan(true, true); });
+      document.getElementById('btn-speak-sensor').addEventListener('click', function () {
+        speakSensorDiagnostic(plantDiagnostics[uvTargetIndex % plantDiagnostics.length], true);
+      });
+      document.getElementById('btn-close-sensor').addEventListener('click', function () { triggerSensorUVScan(false, false); });
+
+      document.getElementById('btn-sound-toggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        this.setAttribute('aria-pressed', String(soundEnabled));
+        document.getElementById('sound-label').textContent = soundEnabled ? 'Voice: On' : 'Voice: Off';
+        if (!soundEnabled && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+      document.getElementById('btn-detach-frames').addEventListener('click', function () { toggleDetachFrames(!framesDetached); });
+      document.getElementById('btn-moss-indoor').addEventListener('click', function () { toggleMossIndoor(!mossIndoorMode); });
+      document.getElementById('btn-exit-moss').addEventListener('click', function () { toggleMossIndoor(false); });
+      document.getElementById('btn-drip-flow').addEventListener('click', function () { setDripFlow(!dripFlowActive); });
+      document.getElementById('btn-replay-bee').addEventListener('click', function () { speakBeeBenefits(true); });
+      document.getElementById('btn-balcony-env').addEventListener('click', function () {
+        var next = this.getAttribute('aria-pressed') !== 'true';
+        this.setAttribute('aria-pressed', String(next));
+        if (!mossIndoorMode) balconyEnv.visible = next;
+      });
+      document.getElementById('btn-auto-orbit').addEventListener('click', function () {
+        autoOrbit = !autoOrbit;
+        this.setAttribute('aria-pressed', String(autoOrbit));
+      });
+      document.getElementById('explode-slider').addEventListener('input', function () {
+        explodeTarget = Number(this.value) / 100;
+        document.getElementById('explode-pct').textContent = this.value + '%';
+      });
+      document.getElementById('btn-zoom-in').addEventListener('click', function () { targetSpherical.radius = Math.max(0.8, targetSpherical.radius - 0.5); });
+      document.getElementById('btn-zoom-out').addEventListener('click', function () { targetSpherical.radius = Math.min(6.8, targetSpherical.radius + 0.5); });
+      document.getElementById('btn-reset-cam').addEventListener('click', function () { setCameraView('perspective'); });
+
+      // Init C-Shaped 3-Panel Model (matching IMG_6980.jpg)
+      buildRack('cshape');
+      setCameraView('perspective');
+
+      var clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        var t = clock.getElapsedTime();
+
+        if (autoOrbit && !dragging) targetSpherical.theta += 0.004;
+
+        spherical.radius += (targetSpherical.radius - spherical.radius) * 0.1;
+        spherical.theta += (targetSpherical.theta - spherical.theta) * 0.1;
+        spherical.phi += (targetSpherical.phi - spherical.phi) * 0.1;
+        lookAtCurr.lerp(lookAtTarget, 0.1);
+
+        // Smooth Exploded View (non-tray modules)
+        explodeCurr += (explodeTarget - explodeCurr) * 0.12;
+        explodeItems.forEach(function (item) {
+          item.mesh.position.copy(item.base).addScaledVector(item.dir, explodeCurr);
+        });
+
+        // Smooth Slide-Out on Hovered/Touched Tray (combined cleanly with explodeCurr)
+        trayRegistry.forEach(function (tr) {
+          var targetZ = (tr === activeHoveredTray) ? 0.30 : 0;
+          tr.currZ += (targetZ - tr.currZ) * 0.18;
+          tr.group.position.z = tr.baseZ + tr.currZ + explodeCurr * 0.34;
+          tr.group.position.y = tr.baseY + explodeCurr * 0.08;
+        });
+
+        // Smooth Detachable Frames & Hinge Pin Lift Animation
+        var detachTarget = framesDetached ? 1.0 : 0.0;
+        detachCurr += (detachTarget - detachCurr) * 0.1;
+        framePanels.forEach(function (fp) {
+          fp.mesh.position.copy(fp.base).addScaledVector(fp.detachOffset, detachCurr);
+        });
+        hingeCollars.forEach(function (hc) {
+          var targetPinY = (framesDetached || explodeCurr > 0.1) ? 0.085 : (hingeDemoActive ? 0.045 + Math.sin(t * 4) * 0.025 : 0);
+          hc.currPinY += (targetPinY - hc.currPinY) * 0.15;
+          hc.pin.position.y = hc.basePinY + hc.currPinY;
+        });
+
+        // AI UV Sensor Light Beam & Plant Magnifying Effect
+        plantClumps.forEach(function (clump, idx) {
+          var targetS = (uvScanActive && idx === uvTargetIndex) ? 1.55 : 1.0;
+          var ns = clump.scale.x + (targetS - clump.scale.x) * 0.14;
+          clump.scale.set(ns, ns, ns);
+        });
+        if (uvScanActive && sensorLensRef && plantClumps[uvTargetIndex]) {
+          var uvStart = new THREE.Vector3();
+          var uvEnd = new THREE.Vector3();
+          sensorLensRef.getWorldPosition(uvStart);
+          plantClumps[uvTargetIndex].getWorldPosition(uvEnd);
+          uvEnd.y += 0.07;
+          var uvDir = new THREE.Vector3().subVectors(uvStart, uvEnd);
+          var dist = Math.max(0.1, uvDir.length());
+          uvBeamCone.position.copy(uvStart).add(uvEnd).multiplyScalar(0.5);
+          uvBeamCone.scale.set(1, dist, 1);
+          uvBeamCone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), uvDir.normalize());
+          uvBeamMat.opacity = 0.24 + Math.sin(t * 6) * 0.07;
+          uvHaloMesh.position.copy(uvEnd);
+          uvHaloMesh.position.y -= 0.02;
+          var hs = 1.0 + Math.sin(t * 5) * 0.12;
+          uvHaloMesh.scale.set(hs, hs, hs);
+        }
+
+        // Animated Water Drip Particles
+        if (dripFlowActive) {
+          waterDroplets.forEach(function (d) {
+            d.t = (d.t + 0.012) % 1;
+            d.mesh.position.set(d.side, 0.05 + d.t * 1.4, -0.14);
+          });
+        }
+
+        // Animated Honeybees Buzzing Out of Bee Box
+        if (beeActive) {
+          beeActors.forEach(function (b) {
+            var a = t * 3.2 + b.phase;
+            b.mesh.position.set(
+              Math.cos(a) * b.radius,
+              Math.sin(a * 1.6) * 0.08,
+              0.18 + Math.sin(a * 0.9) * 0.12
+            );
+            b.mesh.rotation.y = -a;
+          });
+        }
+
+        var sinPhi = Math.sin(spherical.phi);
+        camera.position.set(
+          lookAtCurr.x + spherical.radius * sinPhi * Math.sin(spherical.theta),
+          lookAtCurr.y + spherical.radius * Math.cos(spherical.phi),
+          lookAtCurr.z + spherical.radius * sinPhi * Math.cos(spherical.theta)
+        );
+        camera.lookAt(lookAtCurr);
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', function () {
+        var nw = mount.clientWidth || 960;
+        var nh = mount.clientHeight || 640;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      });
+    })();
+
+    // =========================================================================
+    // 2-BALCONY HOUSE BLUEPRINT & DETACHABLE PANEL COMPATIBILITY
+    // =========================================================================
+    (function () {
+      var panelsLayer = document.getElementById('bp-panels-layer');
+      var transferPath = document.getElementById('bp-transfer-path');
+      var modeBtns = document.querySelectorAll('.bp-mode-btn');
+      var badgeMode = document.getElementById('bp-badge-mode');
+      var titleA = document.getElementById('bp-balcony-a-title');
+      var descA = document.getElementById('bp-balcony-a-desc');
+      var titleB = document.getElementById('bp-balcony-b-title');
+      var descB = document.getElementById('bp-balcony-b-desc');
+      var syncBtn = document.getElementById('btn-sync-3d-lshape');
+      var syncBtnLabel = syncBtn ? syncBtn.querySelector('span:last-child') : null;
+
+      if (!panelsLayer) return;
+
+      var activeMode = 'split-l';
+
+      var BP_MODES = {
+        'split-l': {
+          badge: '2-BALCONY SPLIT FIT',
+          titleA: 'Balcony A: L-Shape (2 Panels)',
+          descA: '90° hinged corner tuck · leaves 75% floor open.',
+          titleB: 'Balcony B: 1 Detached Panel',
+          descB: '750 × 450 mm footprint · fits narrow bedroom ledges.',
+          showTransfer: true,
+          studioConfig: 'lshape',
+          ctaLabel: 'Preview L-Shape in 3D Studio',
+          panels: [
+            { x: 295, y: 48, w: 112, h: 34, label: 'PANEL 1', plants: 3, detached: false },
+            { x: 415, y: 48, w: 34, h: 92, label: 'P2', plants: 3, vertical: true, detached: false },
+            { x: 638, y: 106, w: 118, h: 36, label: 'PANEL 3 (DETACHED)', plants: 3, detached: true }
+          ],
+          pins: [
+            { cx: 411, cy: 65 }
+          ]
+        },
+        'single-c': {
+          badge: '1-BALCONY FULL WRAP',
+          titleA: 'Balcony A: C-Shape (All 3 Panels)',
+          descA: 'Dual 90° hinges wrap the corner · 180° sun exposure.',
+          titleB: 'Balcony B: 100% Open Lounge',
+          descB: 'Keep bedroom balcony clear for seating or yoga.',
+          showTransfer: false,
+          studioConfig: 'cshape',
+          ctaLabel: 'Preview C-Shape in 3D Studio',
+          panels: [
+            { x: 250, y: 48, w: 34, h: 92, label: 'P1', plants: 3, vertical: true, detached: false },
+            { x: 290, y: 48, w: 116, h: 34, label: 'PANEL 2', plants: 3, detached: false },
+            { x: 412, y: 48, w: 34, h: 92, label: 'P3', plants: 3, vertical: true, detached: false }
+          ],
+          pins: [
+            { cx: 287, cy: 65 },
+            { cx: 409, cy: 65 }
+          ]
+        },
+        'split-straight': {
+          badge: '2-BALCONY LINEAR FIT',
+          titleA: 'Balcony A: Straight Inline (2 Panels)',
+          descA: 'Flush against living-room glass · 1500 mm span.',
+          titleB: 'Balcony B: 1 Detached Panel',
+          descB: 'Rolled through bedroom door · independent herb wall.',
+          showTransfer: true,
+          studioConfig: 'straight',
+          ctaLabel: 'Preview Straight in 3D Studio',
+          panels: [
+            { x: 218, y: 112, w: 108, h: 34, label: 'PANEL 1', plants: 3, detached: false },
+            { x: 334, y: 112, w: 108, h: 34, label: 'PANEL 2', plants: 3, detached: false },
+            { x: 638, y: 106, w: 118, h: 36, label: 'PANEL 3 (DETACHED)', plants: 3, detached: true }
+          ],
+          pins: [
+            { cx: 330, cy: 129 }
+          ]
+        }
+      };
+
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.keys(attrs).forEach(function (k) {
+          el.setAttribute(k, attrs[k]);
+        });
+        return el;
+      }
+
+      function renderBlueprint(modeKey) {
+        activeMode = modeKey;
+        var cfg = BP_MODES[modeKey] || BP_MODES['split-l'];
+
+        // Update mode buttons
+        modeBtns.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-bp') === modeKey;
+          btn.className = isMatch
+            ? 'bp-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'bp-mode-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change';
+        });
+
+        // Update compatibility cards
+        if (badgeMode) badgeMode.textContent = cfg.badge;
+        if (titleA) titleA.textContent = cfg.titleA;
+        if (descA) descA.textContent = cfg.descA;
+        if (titleB) titleB.textContent = cfg.titleB;
+        if (descB) descB.textContent = cfg.descB;
+        if (syncBtnLabel) syncBtnLabel.textContent = cfg.ctaLabel;
+
+        // Toggle transfer path visibility
+        if (transferPath) {
+          transferPath.setAttribute('opacity', cfg.showTransfer ? '1' : '0.18');
+        }
+
+        // Clear and redraw SVG panels
+        while (panelsLayer.firstChild) {
+          panelsLayer.removeChild(panelsLayer.firstChild);
+        }
+
+        cfg.panels.forEach(function (p) {
+          var g = svgEl('g', {});
+          var fillCol = p.detached ? '#7B5734' : '#294634';
+          var strokeCol = p.detached ? '#462A0A' : '#193625';
+
+          // Frame footprint
+          g.appendChild(svgEl('rect', {
+            x: p.x,
+            y: p.y,
+            width: p.w,
+            height: p.h,
+            rx: 5,
+            fill: fillCol,
+            stroke: strokeCol,
+            'stroke-width': 2
+          }));
+
+          // Caster wheel indicators on detached panel
+          if (p.detached) {
+            [
+              [p.x + 6, p.y + 4],
+              [p.x + p.w - 6, p.y + 4],
+              [p.x + 6, p.y + p.h - 4],
+              [p.x + p.w - 6, p.y + p.h - 4]
+            ].forEach(function (pt) {
+              g.appendChild(svgEl('circle', {
+                cx: pt[0],
+                cy: pt[1],
+                r: 3,
+                fill: '#FFEEE1',
+                stroke: '#462A0A',
+                'stroke-width': 1
+              }));
+            });
+          }
+
+          // Top-down foliage canopy circles inside panel
+          var count = p.plants || 3;
+          for (var i = 0; i < count; i++) {
+            var cx = p.vertical
+              ? p.x + p.w / 2
+              : p.x + (p.w / (count + 1)) * (i + 1);
+            var cy = p.vertical
+              ? p.y + (p.h / (count + 1)) * (i + 1)
+              : p.y + p.h / 2;
+            g.appendChild(svgEl('circle', {
+              cx: cx,
+              cy: cy,
+              r: 7,
+              fill: p.detached ? '#D3E9C9' : '#50644B',
+              stroke: '#E8EFE5',
+              'stroke-width': 1.2
+            }));
+          }
+
+          // Panel label
+          var lbl = svgEl('text', {
+            x: p.x + p.w / 2,
+            y: (p.vertical || p.y < 60) ? p.y + p.h + 13 : p.y - 6,
+            'text-anchor': 'middle',
+            fill: p.detached ? '#462A0A' : '#193625',
+            'font-family': 'Source Code Pro, monospace',
+            'font-size': '9.5',
+            'font-weight': '600'
+          });
+          lbl.textContent = p.label;
+          g.appendChild(lbl);
+
+          panelsLayer.appendChild(g);
+        });
+
+        // Draw brass hinge pins
+        cfg.pins.forEach(function (pin) {
+          panelsLayer.appendChild(svgEl('circle', {
+            cx: pin.cx,
+            cy: pin.cy,
+            r: 7,
+            fill: '#FFEEE1',
+            stroke: '#7B5734',
+            'stroke-width': 2
+          }));
+          panelsLayer.appendChild(svgEl('circle', {
+            cx: pin.cx,
+            cy: pin.cy,
+            r: 2.8,
+            fill: '#7B5734'
+          }));
+        });
+
+        // If 1-balcony C-shape, show open-lounge badge in Balcony B
+        if (!cfg.showTransfer) {
+          var openRect = svgEl('rect', {
+            x: 540,
+            y: 96,
+            width: 200,
+            height: 44,
+            rx: 8,
+            fill: '#FEFCF8',
+            stroke: '#7B5734',
+            'stroke-width': 1.5,
+            'stroke-dasharray': '5 4'
+          });
+          var openTxt = svgEl('text', {
+            x: 640,
+            y: 122,
+            'text-anchor': 'middle',
+            fill: '#462A0A',
+            'font-family': 'Poppins, sans-serif',
+            'font-size': '11',
+            'font-weight': '600'
+          });
+          openTxt.textContent = '100% Open Seating Area';
+          panelsLayer.appendChild(openRect);
+          panelsLayer.appendChild(openTxt);
+        }
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderBlueprint(btn.getAttribute('data-bp'));
+        });
+      });
+
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function () {
+          var cfg = BP_MODES[activeMode] || BP_MODES['split-l'];
+          var studioEl = document.getElementById('rack-studio');
+          var targetCfgBtn = document.querySelector('.cfg-btn[data-config="' + cfg.studioConfig + '"]');
+          if (targetCfgBtn) targetCfgBtn.click();
+          if (studioEl) studioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      renderBlueprint('split-l');
+    })();
+
+    // =========================================================================
+    // INTERACTIVE 3D SENSOR INTELLIGENCE LAB (Three.js + Web Audio)
+    // =========================================================================
+    (function () {
+      var mount = document.getElementById('sensor-3d-mount');
+      if (!mount || typeof THREE === 'undefined') return;
+
+      var w = mount.clientWidth || 640;
+      var h = mount.clientHeight || 470;
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xEAE6DC);
+      scene.fog = new THREE.Fog(0xEAE6DC, 8, 22);
+
+      var camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      mount.appendChild(renderer.domElement);
+
+      // Lighting
+      var hemiLight = new THREE.HemisphereLight(0xFFFDF8, 0xC8D3C4, 1.2);
+      scene.add(hemiLight);
+
+      var dirLight = new THREE.DirectionalLight(0xFFFDF5, 1.3);
+      dirLight.position.set(4.5, 7.5, 5.5);
+      dirLight.castShadow = true;
+      scene.add(dirLight);
+
+      var accentLight = new THREE.PointLight(0x8B5CF6, 0, 6);
+      accentLight.position.set(1.05, 2.15, 0.1);
+      scene.add(accentLight);
+
+      // 1. BALCONY DECK & APARTMENT WALL
+      var balconyDeck = new THREE.Mesh(
+        new THREE.BoxGeometry(4.8, 0.14, 3.2),
+        new THREE.MeshStandardMaterial({ color: 0xDFD7C8, roughness: 0.85 })
+      );
+      balconyDeck.position.set(0, -0.07, 0.1);
+      balconyDeck.receiveShadow = true;
+      scene.add(balconyDeck);
+
+      // Subtle deck tile lines
+      var deckGrid = new THREE.GridHelper(4.6, 12, 0xC5BCAE, 0xCFC7B9);
+      deckGrid.position.set(0, 0.005, 0.1);
+      scene.add(deckGrid);
+
+      // Concrete parapet curb along back balcony edge
+      var parapetCurb = new THREE.Mesh(
+        new THREE.BoxGeometry(4.8, 0.24, 0.18),
+        new THREE.MeshStandardMaterial({ color: 0xC9C3B8, roughness: 0.9 })
+      );
+      parapetCurb.position.set(0, 0.12, -1.36);
+      parapetCurb.receiveShadow = true;
+      scene.add(parapetCurb);
+
+      // 2. BALCONY GLASS & METAL RAILING (z = -1.36)
+      var railGroup = new THREE.Group();
+      scene.add(railGroup);
+      var railMetalMat = new THREE.MeshStandardMaterial({ color: 0x222A24, roughness: 0.35, metalness: 0.65 });
+      var railWoodMat = new THREE.MeshStandardMaterial({ color: 0x7B5734, roughness: 0.55 });
+      var railGlassMat = new THREE.MeshStandardMaterial({
+        color: 0xCFE3DC,
+        transparent: true,
+        opacity: 0.32,
+        roughness: 0.1,
+        metalness: 0.1
+      });
+
+      // Vertical balusters
+      [-2.2, -1.1, 0, 1.1, 2.2].forEach(function (rx) {
+        var post = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.18, 0.055), railMetalMat);
+        post.position.set(rx, 0.81, -1.36);
+        post.castShadow = true;
+        railGroup.add(post);
+      });
+
+      // Tempered glass panels between balusters
+      var glassPanel = new THREE.Mesh(new THREE.BoxGeometry(4.36, 1.02, 0.025), railGlassMat);
+      glassPanel.position.set(0, 0.78, -1.36);
+      railGroup.add(glassPanel);
+
+      // Top handrail (where the bird perches at y = 1.41)
+      var topHandrail = new THREE.Mesh(new THREE.BoxGeometry(4.55, 0.06, 0.1), railWoodMat);
+      topHandrail.position.set(0, 1.41, -1.36);
+      topHandrail.castShadow = true;
+      topHandrail.receiveShadow = true;
+      railGroup.add(topHandrail);
+
+      // 3. URBAN SKYLINE & TREETOP BACKDROP (behind balcony railing)
+      var skylineGroup = new THREE.Group();
+      scene.add(skylineGroup);
+      var bldgSpecs = [
+        { x: -3.8, z: -6.2, w: 1.6, h: 4.5, col: 0xD2D8D0 },
+        { x: -1.6, z: -7.5, w: 1.9, h: 5.8, col: 0xC6CEC4 },
+        { x: 1.2, z: -6.8, w: 1.7, h: 4.9, col: 0xD7DDD5 },
+        { x: 3.6, z: -6.0, w: 1.8, h: 5.4, col: 0xCAD2C8 }
+      ];
+      bldgSpecs.forEach(function (b) {
+        var bMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(b.w, b.h, 1.2),
+          new THREE.MeshStandardMaterial({ color: b.col, roughness: 0.9 })
+        );
+        bMesh.position.set(b.x, b.h / 2 - 1.2, b.z);
+        skylineGroup.add(bMesh);
+      });
+      // Distant urban canopy trees
+      [-2.6, -0.5, 2.2].forEach(function (tx, idx) {
+        var tree = new THREE.Mesh(
+          new THREE.SphereGeometry(0.85 + idx * 0.12, 14, 12),
+          new THREE.MeshStandardMaterial({ color: 0x7A9A74, roughness: 0.9 })
+        );
+        tree.position.set(tx, 0.3, -4.4 - idx * 0.3);
+        skylineGroup.add(tree);
+      });
+
+      // 4. 3D BAGA MODULAR RACK UNIT (x = 0.62, z = -0.15)
+      var rackGroup = new THREE.Group();
+      rackGroup.position.set(0.62, 0, -0.15);
+      scene.add(rackGroup);
+
+      var rackFrameMat = new THREE.MeshStandardMaterial({ color: 0x1B221D, roughness: 0.38, metalness: 0.68 });
+      var rackTrayMat = new THREE.MeshStandardMaterial({ color: 0x8E653D, roughness: 0.65 });
+      var rackSoilMat = new THREE.MeshStandardMaterial({ color: 0x462A0A, roughness: 0.95 });
+
+      // 4 vertical modular posts + swivel casters
+      [[-0.58, -0.34], [0.58, -0.34], [-0.58, 0.34], [0.58, 0.34]].forEach(function (pt) {
+        var vPost = new THREE.Mesh(new THREE.BoxGeometry(0.045, 2.25, 0.045), rackFrameMat);
+        vPost.position.set(pt[0], 1.18, pt[1]);
+        vPost.castShadow = true;
+        rackGroup.add(vPost);
+
+        var caster = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), rackFrameMat);
+        caster.rotation.z = Math.PI / 2;
+        caster.position.set(pt[0], 0.04, pt[1]);
+        rackGroup.add(caster);
+      });
+
+      // Horizontal frame rails (bottom, mid, upper, top)
+      [0.12, 0.65, 1.25, 2.28].forEach(function (ry) {
+        var frontRail = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.035, 0.035), rackFrameMat);
+        frontRail.position.set(0, ry, 0.34);
+        rackGroup.add(frontRail);
+        var backRail = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.035, 0.035), rackFrameMat);
+        backRail.position.set(0, ry, -0.34);
+        rackGroup.add(backRail);
+        [-0.58, 0.58].forEach(function (rx) {
+          var sideRail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.72), rackFrameMat);
+          sideRail.position.set(rx, ry, 0);
+          rackGroup.add(sideRail);
+        });
+      });
+
+      // Lower Planting Tray (with companion herbs)
+      var lowerTray = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.16, 0.62), rackTrayMat);
+      lowerTray.position.set(0, 0.73, 0);
+      lowerTray.castShadow = true;
+      lowerTray.receiveShadow = true;
+      rackGroup.add(lowerTray);
+
+      var lowerSoil = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.04, 0.56), rackSoilMat);
+      lowerSoil.position.set(0, 0.81, 0);
+      rackGroup.add(lowerSoil);
+
+      // Companion herbs on lower tray
+      [-0.32, 0, 0.32].forEach(function (hx) {
+        var herb = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.14, 1),
+          new THREE.MeshStandardMaterial({ color: 0x507A48, roughness: 0.7 })
+        );
+        herb.scale.set(1.1, 0.8, 1.0);
+        herb.position.set(hx, 0.92, 0);
+        herb.castShadow = true;
+        rackGroup.add(herb);
+      });
+
+      // Upper Hero Planting Tray (holds the Hyperlapse / Pest-Scan Plant)
+      var upperTray = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.16, 0.62), new THREE.MeshStandardMaterial({ color: 0x294634, roughness: 0.5 }));
+      upperTray.position.set(0, 1.33, 0);
+      upperTray.castShadow = true;
+      upperTray.receiveShadow = true;
+      rackGroup.add(upperTray);
+
+      var upperSoil = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.04, 0.56), rackSoilMat);
+      upperSoil.position.set(0, 1.41, 0);
+      rackGroup.add(upperSoil);
+
+      // BAGA Smart Sensor Pod mounted on top-right crossbar of the modular rack
+      var sensorPod = new THREE.Group();
+      sensorPod.position.set(0.52, 2.26, 0.12);
+      rackGroup.add(sensorPod);
+
+      var podBody = new THREE.Mesh(
+        new THREE.BoxGeometry(0.38, 0.22, 0.28),
+        new THREE.MeshStandardMaterial({ color: 0x171D19, roughness: 0.3, metalness: 0.6 })
+      );
+      podBody.castShadow = true;
+      sensorPod.add(podBody);
+
+      var podLens = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.075, 0.075, 0.08, 20),
+        new THREE.MeshStandardMaterial({ color: 0x7C3AED, emissive: 0x4C1D95, emissiveIntensity: 0.7, roughness: 0.15 })
+      );
+      podLens.rotation.z = Math.PI / 3;
+      podLens.position.set(-0.18, -0.05, 0);
+      sensorPod.add(podLens);
+
+      var podMic = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.022, 0.022, 0.26, 12),
+        new THREE.MeshStandardMaterial({ color: 0x7B5734, metalness: 0.7, roughness: 0.3 })
+      );
+      podMic.position.set(0.08, 0.22, 0);
+      sensorPod.add(podMic);
+
+      // 5. 3D GROWING PLANT INSIDE UPPER MODULAR RACK TRAY
+      var plantGroup = new THREE.Group();
+      plantGroup.position.set(0.54, 1.43, -0.15);
+      scene.add(plantGroup);
+
+      var stemMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.028, 0.048, 0.95, 12),
+        new THREE.MeshStandardMaterial({ color: 0x3D6B3E, roughness: 0.7 })
+      );
+      stemMesh.position.y = 0.47;
+      stemMesh.castShadow = true;
+      plantGroup.add(stemMesh);
+
+      var leaves = [];
+      var leafGeo = new THREE.SphereGeometry(0.22, 12, 8);
+      leafGeo.scale(1.35, 0.18, 0.72);
+      var leafMat = new THREE.MeshStandardMaterial({ color: 0x4C8C4A, roughness: 0.55 });
+      var targetLeafMat = new THREE.MeshStandardMaterial({ color: 0x6AA84F, roughness: 0.55 });
+
+      for (var li = 0; li < 10; li++) {
+        var pivot = new THREE.Group();
+        var angle = li * 2.39996;
+        var heightRatio = 0.18 + (li / 10) * 0.78;
+        pivot.position.set(0, heightRatio * 0.92, 0);
+        pivot.rotation.y = angle;
+
+        var leafMesh = new THREE.Mesh(leafGeo, li === 3 ? targetLeafMat : leafMat);
+        leafMesh.position.set(0.25, 0, 0);
+        leafMesh.rotation.z = -0.22;
+        leafMesh.castShadow = true;
+        pivot.add(leafMesh);
+        plantGroup.add(pivot);
+        leaves.push({ pivot: pivot, threshold: li * 4 + 2 });
+      }
+
+      // Blooms / Fruits on upper canopy
+      var blooms = [];
+      var bloomMat = new THREE.MeshStandardMaterial({ color: 0xE06D44, roughness: 0.4 });
+      for (var bi = 0; bi < 4; bi++) {
+        var bMesh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), bloomMat);
+        var bAng = bi * 1.57 + 0.4;
+        bMesh.position.set(Math.cos(bAng) * 0.19, 0.72 + bi * 0.06, Math.sin(bAng) * 0.19);
+        plantGroup.add(bMesh);
+        blooms.push(bMesh);
+      }
+
+      // Pest Cluster on Leaf #3 + UV Scan Beam + Neem Mist Particles
+      var pestGroup = new THREE.Group();
+      leaves[3].pivot.add(pestGroup);
+      for (var pi = 0; pi < 6; pi++) {
+        var pDot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.02, 8, 8),
+          new THREE.MeshStandardMaterial({ color: 0xD97706, emissive: 0x92400E, emissiveIntensity: 0.4 })
+        );
+        pDot.position.set(0.2 + (pi % 3) * 0.05, 0.035, (Math.floor(pi / 3) - 0.5) * 0.06);
+        pestGroup.add(pDot);
+      }
+      pestGroup.visible = false;
+
+      var uvBeam = new THREE.Mesh(
+        new THREE.ConeGeometry(0.32, 0.92, 24, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x8B5CF6, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+      );
+      uvBeam.position.set(0.82, 1.94, -0.06);
+      uvBeam.rotation.z = -0.68;
+      uvBeam.visible = false;
+      scene.add(uvBeam);
+
+      var uvReticle = new THREE.Mesh(
+        new THREE.RingGeometry(0.14, 0.19, 28),
+        new THREE.MeshBasicMaterial({ color: 0xA78BFA, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+      );
+      uvReticle.rotation.x = -Math.PI / 2;
+      uvReticle.position.set(0.54, 1.76, -0.05);
+      uvReticle.visible = false;
+      scene.add(uvReticle);
+
+      // Neem mist particles
+      var mistGroup = new THREE.Group();
+      scene.add(mistGroup);
+      var mistParticles = [];
+      for (var mi = 0; mi < 18; mi++) {
+        var mSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.03, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xD3E9C9, transparent: true, opacity: 0.8 })
+        );
+        mistGroup.add(mSphere);
+        mistParticles.push({ mesh: mSphere, angle: (mi / 18) * Math.PI * 2, speed: 0.4 + (mi % 4) * 0.15 });
+      }
+      mistGroup.visible = false;
+
+      // 6. 3D BIRD PERCHED ON THE BALCONY RAILING (x = -0.95, y = 1.50, z = -1.36)
+      var birdGroup = new THREE.Group();
+      birdGroup.position.set(-0.95, 1.50, -1.36);
+      birdGroup.rotation.y = -0.45; // faces toward the modular rack & sensor pod
+      scene.add(birdGroup);
+
+      var birdBodyMat = new THREE.MeshStandardMaterial({ color: 0x4C1D95, roughness: 0.35, metalness: 0.25 });
+      var birdBellyMat = new THREE.MeshStandardMaterial({ color: 0xD97706, roughness: 0.45 });
+      var birdLegMat = new THREE.MeshStandardMaterial({ color: 0x171D19, roughness: 0.5 });
+
+      // Perched legs gripping handrail
+      [-0.04, 0.04].forEach(function (lz) {
+        var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.1, 6), birdLegMat);
+        leg.position.set(0, -0.05, lz);
+        birdGroup.add(leg);
+      });
+
+      var birdBody = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), birdBodyMat);
+      birdBody.scale.set(1.35, 0.95, 0.9);
+      birdBody.position.y = 0.04;
+      birdBody.castShadow = true;
+      birdGroup.add(birdBody);
+
+      var birdHead = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12), birdBodyMat);
+      birdHead.position.set(0.14, 0.14, 0);
+      birdGroup.add(birdHead);
+
+      var birdBelly = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), birdBellyMat);
+      birdBelly.position.set(0.04, 0.01, 0);
+      birdGroup.add(birdBelly);
+
+      var birdBeak = new THREE.Mesh(
+        new THREE.ConeGeometry(0.022, 0.12, 8),
+        birdLegMat
+      );
+      birdBeak.rotation.z = -Math.PI / 2 - 0.15;
+      birdBeak.position.set(0.25, 0.13, 0);
+      birdGroup.add(birdBeak);
+
+      var birdTail = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.028, 0.075),
+        birdBodyMat
+      );
+      birdTail.rotation.z = -0.28;
+      birdTail.position.set(-0.18, 0.07, 0);
+      birdGroup.add(birdTail);
+      birdGroup.visible = true;
+
+      var waveRings = [];
+      for (var wi = 0; wi < 3; wi++) {
+        var wRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.20 + wi * 0.16, 0.014, 8, 32),
+          new THREE.MeshBasicMaterial({ color: 0x7B5734, transparent: true, opacity: 0.85 })
+        );
+        wRing.position.set(-0.70, 1.63, -1.24);
+        wRing.rotation.y = Math.PI / 3;
+        wRing.visible = false;
+        scene.add(wRing);
+        waveRings.push(wRing);
+      }
+
+      // 3D Weather Particles (for Climate AI mode)
+      var weatherGroup = new THREE.Group();
+      scene.add(weatherGroup);
+      var weatherDrops = [];
+      for (var di = 0; di < 42; di++) {
+        var drop = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.012, 0.012, 0.18, 6),
+          new THREE.MeshBasicMaterial({ color: 0x3B82F6, transparent: true, opacity: 0.72 })
+        );
+        drop.position.set((Math.random() - 0.5) * 4.2, 0.8 + Math.random() * 2.5, (Math.random() - 0.5) * 2.8);
+        weatherGroup.add(drop);
+        weatherDrops.push({ mesh: drop, speed: 0.04 + Math.random() * 0.04 });
+      }
+      weatherGroup.visible = false;
+
+      // State
+      var sensorMode = 'hyperlapse';
+      var hyperlapseDay = 18;
+      var hyperlapsePlaying = true;
+      var pestTreated = false;
+      var neemMistTimer = 0;
+      var birdPulseTimer = 0;
+      var currentBird = 'sunbird';
+      var currentClimate = 'storm';
+      var sharedAudioCtx = null;
+
+      function getAudioCtx() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(function () {});
+          return sharedAudioCtx;
+        } catch (e) { return null; }
+      }
+
+      // Orbit controls
+      var theta = -0.32;
+      var phi = 1.18;
+      var radius = 4.95;
+      var isDragging = false;
+      var prevX = 0;
+      var prevY = 0;
+
+      mount.addEventListener('pointerdown', function (e) {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        getAudioCtx();
+      });
+      window.addEventListener('pointerup', function () { isDragging = false; });
+      window.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        theta -= (e.clientX - prevX) * 0.008;
+        phi = Math.max(0.55, Math.min(1.48, phi + (e.clientY - prevY) * 0.006));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      // DOM refs
+      var hudEl = document.getElementById('sensor-3d-hud');
+      var badgeEl = document.getElementById('sensor-panel-badge');
+      var metricEl = document.getElementById('sensor-panel-metric');
+      var titleEl = document.getElementById('sensor-panel-title');
+      var descEl = document.getElementById('sensor-panel-desc');
+      var c1Icon = document.getElementById('sensor-card1-icon');
+      var c1Title = document.getElementById('sensor-card1-title');
+      var c1Desc = document.getElementById('sensor-card1-desc');
+      var c2Icon = document.getElementById('sensor-card2-icon');
+      var c2Title = document.getElementById('sensor-card2-title');
+      var c2Desc = document.getElementById('sensor-card2-desc');
+      var c3Icon = document.getElementById('sensor-card3-icon');
+      var c3Title = document.getElementById('sensor-card3-title');
+      var c3Desc = document.getElementById('sensor-card3-desc');
+      var fLabel = document.getElementById('sensor-footer-label');
+      var fSub = document.getElementById('sensor-footer-sub');
+      var fPill = document.getElementById('sensor-footer-pill');
+
+      var sliderEl = document.getElementById('slider-hyperlapse');
+      var playBtn = document.getElementById('btn-hyperlapse-play');
+      var playIcon = document.getElementById('icon-hyperlapse-play');
+      var playLabel = document.getElementById('label-hyperlapse-play');
+
+      function applyPlantGrowth(day) {
+        var t = Math.max(0.05, Math.min(1, day / 45));
+        stemMesh.scale.set(0.5 + t * 0.65, 0.15 + t * 0.95, 0.5 + t * 0.65);
+        stemMesh.position.y = 0.47 * (0.15 + t * 0.95);
+
+        leaves.forEach(function (item) {
+          var lScale = day >= item.threshold ? Math.min(1, (day - item.threshold + 2) / 8) : 0.01;
+          item.pivot.scale.setScalar(lScale);
+          item.pivot.visible = day >= item.threshold;
+        });
+
+        var bloomScale = day >= 32 ? Math.min(1, (day - 31) / 10) : 0.001;
+        blooms.forEach(function (b) {
+          b.scale.setScalar(bloomScale);
+          b.visible = day >= 32;
+        });
+
+        if (sensorMode === 'hyperlapse') {
+          var cm = Math.round(4 + t * 34);
+          var pct = Math.round(t * 100);
+          var stage = day < 12 ? 'Seedling Sprout' : day < 28 ? 'Vegetative Leafing' : day < 36 ? 'Budding Canopy' : 'Full Bloom & Harvest';
+          if (hudEl) hudEl.textContent = 'HYPERLAPSE · DAY ' + (day < 10 ? '0' : '') + Math.round(day) + ' / 45';
+          if (metricEl) metricEl.textContent = 'HEIGHT: ' + cm + ' CM';
+          if (c1Title) c1Title.textContent = 'Stage: ' + stage;
+          if (c1Desc) c1Desc.textContent = Math.max(2, Math.round(t * 10)) + ' active leaves · stem vigor +' + Math.round(t * 95) + '% since Day 1.';
+          if (fSub) fSub.textContent = 'DAY ' + Math.round(day) + ' · OPTIMAL VIGOR';
+          if (fPill) fPill.textContent = pct + '%';
+        }
+      }
+
+      function playSynthBirdCall(species) {
+        try {
+          var ctx = getAudioCtx();
+          if (!ctx) return;
+          var now = ctx.currentTime + 0.02;
+          var patterns = {
+            sunbird: [2400, 3100, 2700, 3400, 2900],
+            bulbul: [1550, 1980, 1750, 2250],
+            tailorbird: [2800, 2800, 3500, 2800, 3500]
+          };
+          var notes = patterns[species] || patterns.sunbird;
+          notes.forEach(function (freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.15, now + idx * 0.11 + 0.07);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.095);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.1);
+          });
+        } catch (e) {}
+      }
+
+      function setSensorMode(mode) {
+        sensorMode = mode;
+
+        document.querySelectorAll('.sensor-mode-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-sensor-mode') === mode;
+          btn.className = active
+            ? 'sensor-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'sensor-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change';
+        });
+
+        ['hyperlapse', 'pest', 'bird', 'climate'].forEach(function (k) {
+          var ctrl = document.getElementById('ctrl-' + k);
+          if (ctrl) {
+            if (k === mode) { ctrl.classList.remove('hidden'); ctrl.classList.add('flex'); }
+            else { ctrl.classList.add('hidden'); ctrl.classList.remove('flex'); }
+          }
+        });
+
+        uvBeam.visible = (mode === 'pest');
+        uvReticle.visible = (mode === 'pest');
+        pestGroup.visible = (mode === 'pest' && !pestTreated);
+        accentLight.intensity = (mode === 'pest') ? 1.8 : 0;
+        birdGroup.visible = true;
+        waveRings.forEach(function (r) { r.visible = (mode === 'bird'); });
+        weatherGroup.visible = (mode === 'climate');
+
+        if (mode === 'hyperlapse') {
+          scene.background.setHex(0xEAE6DC);
+          scene.fog.color.setHex(0xEAE6DC);
+          if (badgeEl) badgeEl.textContent = '45-DAY TIME-LAPSE';
+          if (titleEl) titleEl.textContent = 'Complete Plant Growth Hyperlapse';
+          if (descEl) descEl.textContent = 'Daily top-down & side captures inside the modular rack stitch into a smooth 45-day growth reel.';
+          if (c1Icon) c1Icon.textContent = 'eco';
+          if (c2Icon) c2Icon.textContent = 'movie';
+          if (c2Title) c2Title.textContent = 'Auto-Stitched Hyperlapse Reel';
+          if (c2Desc) c2Desc.textContent = '60s shareable video generated every Sunday morning.';
+          if (c3Icon) c3Icon.textContent = 'notifications_active';
+          if (c3Title) c3Title.textContent = 'Instant Care Feedback';
+          if (c3Desc) c3Desc.textContent = 'Alerts you only when pruning, harvest, or misting is due.';
+          if (fLabel) fLabel.textContent = 'Growth Progress';
+          applyPlantGrowth(hyperlapseDay);
+        } else if (mode === 'pest') {
+          scene.background.setHex(0xEBE7F2);
+          scene.fog.color.setHex(0xEBE7F2);
+          applyPlantGrowth(36);
+          if (hudEl) hudEl.textContent = pestTreated ? 'UV SCAN · 0 PESTS DETECTED' : 'UV SCAN · APHID CLUSTER LOCKED';
+          if (badgeEl) badgeEl.textContent = 'AI MACRO PEST RADAR';
+          if (metricEl) metricEl.textContent = pestTreated ? 'HEALTH: 100%' : 'CONFIDENCE: 98.4%';
+          if (titleEl) titleEl.textContent = 'Early Pest Detection & Organic Treatment';
+          if (descEl) descEl.textContent = 'UV-A optical scanning spots aphids, mites, and leaf curl 5 days before naked-eye damage appears.';
+          if (c1Icon) c1Icon.textContent = 'pest_control';
+          if (c1Title) c1Title.textContent = pestTreated ? 'Status: Leaf Cleared & Protected' : 'Detected: Green Aphid Cluster';
+          if (c1Desc) c1Desc.textContent = pestTreated ? 'Organic neem mist applied · zero residue on foliage.' : 'Located on lower canopy Leaf #4 · early stage.';
+          if (c2Icon) c2Icon.textContent = 'science';
+          if (c2Title) c2Title.textContent = 'Organic Care Prescription';
+          if (c2Desc) c2Desc.textContent = '5 ml cold-pressed neem oil + 1 L water mist at dusk.';
+          if (c3Icon) c3Icon.textContent = 'verified';
+          if (c3Title) c3Title.textContent = 'Zero-Chemical Balcony Safety';
+          if (c3Desc) c3Desc.textContent = 'Safe for honeybees, urban birds, and edible herbs.';
+          if (fLabel) fLabel.textContent = 'Canopy Health Index';
+          if (fSub) fSub.textContent = pestTreated ? 'ALL LEAVES HEALTHY' : 'ACTION RECOMMENDED';
+          if (fPill) fPill.textContent = pestTreated ? '100%' : '82%';
+        } else if (mode === 'bird') {
+          scene.background.setHex(0xEAE6DC);
+          scene.fog.color.setHex(0xEAE6DC);
+          applyPlantGrowth(42);
+          updateBirdUI(currentBird);
+        } else if (mode === 'climate') {
+          applyPlantGrowth(38);
+          updateClimateUI(currentClimate);
+        }
+      }
+
+      var BIRD_DATA = {
+        sunbird: {
+          name: 'Purple Sunbird',
+          sci: 'Cinnyris asiaticus · 97% acoustic match',
+          body: 0x4C1D95, belly: 0xD97706,
+          role: 'Active Nectar Pollinator',
+          roleDesc: 'Pollinates hibiscus, tomatoes, and balcony chilies.',
+          tip: 'Keep bee-safe flowering tier open at dawn.',
+          hud: 'AUDIO ID · PURPLE SUNBIRD'
+        },
+        bulbul: {
+          name: 'Red-whiskered Bulbul',
+          sci: 'Pycnonotus jocosus · 95% acoustic match',
+          body: 0x5C4033, belly: 0xDC2626,
+          role: 'Natural Pest Hunter',
+          roleDesc: 'Eats caterpillars & beetles naturally off leaves.',
+          tip: 'Provide fresh water dish on top tray.',
+          hud: 'AUDIO ID · RED-WHISKERED BULBUL'
+        },
+        tailorbird: {
+          name: 'Common Tailorbird',
+          sci: 'Orthotomus sutorius · 96% acoustic match',
+          body: 0x50644B, belly: 0xB45309,
+          role: 'Canopy Insect Keeper',
+          roleDesc: 'Forages aphids & tiny flies inside dense foliage.',
+          tip: 'Avoid trimming lower broad leaves this week.',
+          hud: 'AUDIO ID · COMMON TAILORBIRD'
+        }
+      };
+
+      function updateBirdUI(species) {
+        currentBird = species;
+        var b = BIRD_DATA[species] || BIRD_DATA.sunbird;
+        birdBodyMat.color.setHex(b.body);
+        birdBellyMat.color.setHex(b.belly);
+        document.querySelectorAll('.bird-species-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-bird') === species;
+          btn.className = active
+            ? 'bird-species-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'bird-species-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change';
+        });
+        if (sensorMode !== 'bird') return;
+        if (hudEl) hudEl.textContent = b.hud;
+        if (badgeEl) badgeEl.textContent = 'BIO-ACOUSTIC BIRD ID';
+        if (metricEl) metricEl.textContent = 'LIVE MIC: ACTIVE';
+        if (titleEl) titleEl.textContent = b.name + ' Identified';
+        if (descEl) descEl.textContent = 'Directional MEMS microphone isolates balcony bird calls and logs urban biodiversity visitors.';
+        if (c1Icon) c1Icon.textContent = 'flutter_dash';
+        if (c1Title) c1Title.textContent = b.sci;
+        if (c1Desc) c1Desc.textContent = '2.4–3.5 kHz harmonic signature logged at 07:15 AM.';
+        if (c2Icon) c2Icon.textContent = 'diversity_2';
+        if (c2Title) c2Title.textContent = b.role;
+        if (c2Desc) c2Desc.textContent = b.roleDesc;
+        if (c3Icon) c3Icon.textContent = 'tips_and_updates';
+        if (c3Title) c3Title.textContent = 'Balcony Feedback';
+        if (c3Desc) c3Desc.textContent = b.tip;
+        if (fLabel) fLabel.textContent = 'Biodiversity Visitors';
+        if (fSub) fSub.textContent = '3 NATIVE SPECIES LOGGED';
+        if (fPill) fPill.textContent = '97%';
+      }
+
+      var CLIMATE_DATA = {
+        storm: {
+          bg: 0xE6ECF2, dropColor: 0x3B82F6,
+          hud: 'CLIMATE AI · MONSOON IN 2H',
+          metric: 'HUMIDITY: 88%',
+          title: 'Monsoon Storm Predicted (2h Ahead)',
+          c1Title: 'Auto-Action: Drip Irrigation Paused',
+          c1Desc: 'Saves 2.4 L tank water and prevents root waterlogging.',
+          c2Title: 'Drainage & Wind Lock Check',
+          c2Desc: 'Sensor confirms tray overflow valves are clear.',
+          c3Title: 'User Care Guide',
+          c3Desc: 'Rotate tall basil tray inward away from gust edge.',
+          fSub: 'RAIN PROTECTION ACTIVE',
+          fPill: 'AUTO'
+        },
+        heat: {
+          bg: 0xFAF0E4, dropColor: 0xF59E0B,
+          hud: 'CLIMATE AI · HEATWAVE 39°C',
+          metric: 'UV INDEX: 9.2',
+          title: 'Afternoon Heatwave Predicted (39°C)',
+          c1Title: 'Auto-Action: Pre-Noon Micro-Mist',
+          c1Desc: 'Triggers 45s cooling mist before peak 1 PM sun.',
+          c2Title: 'Soil Moisture Buffer +20%',
+          c2Desc: 'Boosts morning drip cycle to prevent leaf wilt.',
+          c3Title: 'User Care Guide',
+          c3Desc: 'Pull down balcony shade screen from 12–4 PM.',
+          fSub: 'HEAT SHIELD MODE',
+          fPill: '39°C'
+        },
+        dew: {
+          bg: 0xEBF3EC, dropColor: 0x10B981,
+          hud: 'CLIMATE AI · COOL DEW 19°C',
+          metric: 'TEMP: 19°C',
+          title: 'Cool Morning Dew Forecast (19°C)',
+          c1Title: 'Auto-Action: Fungal Air-Flow Alert',
+          c1Desc: 'Skips dawn misting so leaves stay dry and crisp.',
+          c2Title: 'Optimal Sun & Bloom Window',
+          c2Desc: 'Ideal humidity (62%) for tomato & herb growth.',
+          c3Title: 'User Care Guide',
+          c3Desc: 'Great morning for harvesting mint & microgreens.',
+          fSub: 'PEAK GROWTH WINDOW',
+          fPill: '19°C'
+        }
+      };
+
+      function updateClimateUI(key) {
+        currentClimate = key;
+        var c = CLIMATE_DATA[key] || CLIMATE_DATA.storm;
+        document.querySelectorAll('.climate-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-climate') === key;
+          btn.className = active
+            ? 'climate-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'climate-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change';
+        });
+        weatherDrops.forEach(function (d) {
+          d.mesh.material.color.setHex(c.dropColor);
+        });
+        if (sensorMode !== 'climate') return;
+        scene.background.setHex(c.bg);
+        scene.fog.color.setHex(c.bg);
+        if (hudEl) hudEl.textContent = c.hud;
+        if (badgeEl) badgeEl.textContent = 'MICRO-CLIMATE FORECAST';
+        if (metricEl) metricEl.textContent = c.metric;
+        if (titleEl) titleEl.textContent = c.title;
+        if (descEl) descEl.textContent = 'Barometric pressure, lux, and leaf-surface sensors predict shifts hours ahead and automate plant care.';
+        if (c1Icon) c1Icon.textContent = 'water_drop';
+        if (c1Title) c1Title.textContent = c.c1Title;
+        if (c1Desc) c1Desc.textContent = c.c1Desc;
+        if (c2Icon) c2Icon.textContent = 'thermostat';
+        if (c2Title) c2Title.textContent = c.c2Title;
+        if (c2Desc) c2Desc.textContent = c.c2Desc;
+        if (c3Icon) c3Icon.textContent = 'checklist';
+        if (c3Title) c3Title.textContent = c.c3Title;
+        if (c3Desc) c3Desc.textContent = c.c3Desc;
+        if (fLabel) fLabel.textContent = 'Sensor Automation';
+        if (fSub) fSub.textContent = c.fSub;
+        if (fPill) fPill.textContent = c.fPill;
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.sensor-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setSensorMode(btn.getAttribute('data-sensor-mode'));
+        });
+      });
+
+      if (sliderEl) {
+        sliderEl.addEventListener('input', function () {
+          hyperlapsePlaying = false;
+          if (playIcon) playIcon.textContent = 'play_arrow';
+          if (playLabel) playLabel.textContent = 'Play';
+          hyperlapseDay = parseFloat(sliderEl.value);
+          applyPlantGrowth(hyperlapseDay);
+        });
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener('click', function () {
+          hyperlapsePlaying = !hyperlapsePlaying;
+          if (playIcon) playIcon.textContent = hyperlapsePlaying ? 'pause' : 'play_arrow';
+          if (playLabel) playLabel.textContent = hyperlapsePlaying ? 'Pause' : 'Play';
+        });
+      }
+
+      var scanBtn = document.getElementById('btn-pest-scan');
+      if (scanBtn) {
+        scanBtn.addEventListener('click', function () {
+          pestTreated = false;
+          setSensorMode('pest');
+        });
+      }
+
+      var treatBtn = document.getElementById('btn-pest-treat');
+      if (treatBtn) {
+        treatBtn.addEventListener('click', function () {
+          pestTreated = true;
+          neemMistTimer = 1.6;
+          mistGroup.visible = true;
+          setSensorMode('pest');
+        });
+      }
+
+      document.querySelectorAll('.bird-species-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var sp = btn.getAttribute('data-bird');
+          updateBirdUI(sp);
+          birdPulseTimer = 1.8;
+          playSynthBirdCall(sp);
+        });
+      });
+
+      var birdCallBtn = document.getElementById('btn-bird-call');
+      if (birdCallBtn) {
+        birdCallBtn.addEventListener('click', function () {
+          birdPulseTimer = 1.8;
+          playSynthBirdCall(currentBird);
+        });
+      }
+
+      document.querySelectorAll('.climate-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateClimateUI(btn.getAttribute('data-climate'));
+        });
+      });
+
+      // Animation Loop
+      var clock = new THREE.Clock();
+      var userHasOrbited = false;
+      mount.addEventListener('pointerdown', function () { userHasOrbited = true; });
+
+      function animateSensorLab() {
+        requestAnimationFrame(animateSensorLab);
+        var dt = Math.min(0.05, clock.getDelta());
+        var elapsed = clock.elapsedTime;
+
+        if (!isDragging && !userHasOrbited) {
+          theta = -0.32 + Math.sin(elapsed * 0.28) * 0.22;
+        }
+
+        if (sensorMode === 'hyperlapse' && hyperlapsePlaying) {
+          hyperlapseDay += dt * 4.5;
+          if (hyperlapseDay > 45) hyperlapseDay = 1;
+          if (sliderEl) sliderEl.value = Math.round(hyperlapseDay);
+          applyPlantGrowth(hyperlapseDay);
+        }
+
+        if (sensorMode === 'pest') {
+          uvReticle.scale.setScalar(1 + Math.sin(elapsed * 4) * 0.12);
+          uvBeam.material.opacity = 0.22 + Math.sin(elapsed * 3) * 0.08;
+          if (neemMistTimer > 0) {
+            neemMistTimer -= dt;
+            mistParticles.forEach(function (p, i) {
+              var prog = 1.6 - neemMistTimer;
+              p.mesh.position.set(
+                0.54 + Math.cos(p.angle + prog) * (0.18 + prog * 0.35),
+                1.72 + Math.sin(prog * 3 + i) * 0.22,
+                -0.15 + Math.sin(p.angle + prog) * (0.18 + prog * 0.35)
+              );
+            });
+            if (neemMistTimer <= 0) mistGroup.visible = false;
+          }
+        }
+
+        // Bird gently breathes & bobs on the balcony railing
+        birdGroup.position.y = 1.50 + Math.sin(elapsed * 3.2) * 0.012;
+        birdHead.rotation.z = Math.sin(elapsed * 4.5) * 0.1;
+
+        if (sensorMode === 'bird') {
+          waveRings.forEach(function (r, idx) {
+            var phase = (elapsed * 1.4 + idx * 0.33) % 1;
+            var sc = 0.6 + phase * 1.6;
+            r.scale.setScalar(sc);
+            r.material.opacity = (1 - phase) * (birdPulseTimer > 0 ? 0.95 : 0.45);
+          });
+          if (birdPulseTimer > 0) birdPulseTimer -= dt;
+        }
+
+        if (sensorMode === 'climate') {
+          weatherDrops.forEach(function (d) {
+            if (currentClimate === 'heat') {
+              d.mesh.position.y += d.speed * 0.6;
+              if (d.mesh.position.y > 3.4) d.mesh.position.y = 0.4;
+            } else {
+              d.mesh.position.y -= d.speed * (currentClimate === 'storm' ? 1.8 : 0.5);
+              if (d.mesh.position.y < 0.3) d.mesh.position.y = 3.4;
+            }
+          });
+        }
+
+        var sinP = Math.sin(phi);
+        camera.position.set(
+          radius * sinP * Math.sin(theta),
+          1.35 + radius * Math.cos(phi),
+          radius * sinP * Math.cos(theta)
+        );
+        camera.lookAt(0.05, 1.32, -0.45);
+        renderer.render(scene, camera);
+      }
+
+      setSensorMode('hyperlapse');
+      animateSensorLab();
+
+      window.addEventListener('resize', function () {
+        var nw = mount.clientWidth || 640;
+        var nh = mount.clientHeight || 470;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      });
+    })();
+  </script>
+
+
+</body></html>
